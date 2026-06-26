@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTH 1620 - STROUP - Calculus II Test 2 practice</title>
+    <meta name="description" content="An interactive, self-contained practice test for MTH 1620 (Calculus II) covering integration techniques and limits. Features robust grading and step-by-step solutions.">
+    <style>
+        /* Modern Design System - Deep Slate & Indigo Dark Theme */
+        :root {
+            --bg-main: #0f172a; /* Slate 900 */
+            --bg-card: #1e293b; /* Slate 800 */
+            --border-color: #334155; /* Slate 700 */
+            --text-primary: #f8fafc; /* Slate 50 */
+            --text-secondary: #94a3b8; /* Slate 400 */
+            --primary: #6366f1; /* Indigo 500 */
+            --primary-hover: #4f46e5; /* Indigo 600 */
+            --primary-glow: rgba(99, 102, 241, 0.15);
+            --success: #10b981; /* Emerald 500 */
+            --success-glow: rgba(16, 185, 129, 0.15);
+            --error: #f43f5e; /* Rose 500 */
+            --error-glow: rgba(244, 63, 94, 0.15);
+            --warning: #f59e0b; /* Amber 500 */
+            --warning-glow: rgba(245, 158, 11, 0.15);
+            --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+
+        /* Base Reset & Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* Typography & Layout */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Header / Hero Section */
+        header {
+            background: linear-gradient(135deg, #1e1b4b 0%, var(--bg-card) 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .header-title-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-title {
+            font-size: 1.5rem;
+            background: linear-gradient(to right, #a5b4fc, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        /* Dashboard & Progress Panel */
+        .dashboard {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-badge {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .stat-value {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Timer and Toggles */
+        .timer-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .timer-icon {
+            width: 1rem;
+            height: 1rem;
+            color: var(--warning);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .toggle-btn {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toggle-btn:hover {
+            background: var(--border-color);
+        }
+
+        .toggle-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Main Workspace Layout */
+        .main-container {
+            display: flex;
+            flex: 1;
+            position: relative;
+        }
+
+        /* Navigation Sidebar */
+        .sidebar {
+            width: 280px;
+            border-right: 1px solid var(--border-color);
+            background-color: rgba(30, 41, 59, 0.5);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            position: sticky;
+            top: 86px;
+            height: calc(100vh - 86px);
+            overflow-y: auto;
+        }
+
+        .sidebar-title {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+        }
+
+        .question-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+
+        .grid-btn {
+            aspect-ratio: 1;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 0.5rem;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .grid-btn:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 8px var(--primary-glow);
+        }
+
+        .grid-btn.active {
+            border-color: var(--primary);
+            background: var(--primary-glow);
+            color: #818cf8;
+        }
+
+        .grid-btn.correct {
+            border-color: var(--success);
+            background: var(--success-glow);
+            color: #34d399;
+        }
+
+        .grid-btn.incorrect {
+            border-color: var(--error);
+            background: var(--error-glow);
+            color: #f87171;
+        }
+
+        .grid-btn.warning-flag {
+            border-color: var(--warning);
+            background: var(--warning-glow);
+            color: #fbbf24;
+        }
+
+        .legend-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Question Cards */
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            display: none; /* Controlled by JS view modes */
+        }
+
+        .card.visible {
+            display: block;
+            animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .card-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            color: var(--text-primary);
+        }
+
+        .card-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .card-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-pending {
+            background: rgba(148, 163, 184, 0.1);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .badge-correct {
+            background: var(--success-glow);
+            color: #34d399;
+            border: 1px solid var(--success);
+        }
+
+        .badge-incorrect {
+            background: var(--error-glow);
+            color: #f87171;
+            border: 1px solid var(--error);
+        }
+
+        /* Math rendering styling */
+        .math-block {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: auto;
+        }
+
+        .math-expr {
+            font-size: 1.5rem;
+            font-family: Cambria, "Times New Roman", Times, serif;
+            color: var(--text-primary);
+        }
+
+        /* Input Panel */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .text-input {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            border: 2px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 1.125rem;
+            outline: none;
+        }
+
+        .text-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-glow);
+        }
+
+        /* Choice Selectors */
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .options-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-card {
+            background: rgba(15, 23, 42, 0.4);
+            border: 2px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 600;
+        }
+
+        .option-card span {
+            font-family: Cambria, "Times New Roman", Times, serif;
+            font-size: 1.15rem;
+            letter-spacing: 0.02em;
+        }
+
+        /* Inline Fraction styling for premium math rendering */
+        .inline-fraction {
+            display: inline-flex;
+            flex-direction: column;
+            vertical-align: middle;
+            text-align: center;
+            font-size: 0.9em;
+            padding: 0 0.15em;
+            line-height: 1;
+        }
+        .inline-fraction .num {
+            border-bottom: 1.5px solid currentColor;
+            padding-bottom: 2px;
+            font-style: italic;
+        }
+        .inline-fraction .den {
+            padding-top: 2px;
+            font-style: italic;
+        }
+
+        /* Study Resource buttons in sidebar & summary */
+        .resource-link {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary) !important;
+            padding: 0.65rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .resource-link:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary);
+            color: #818cf8 !important;
+            text-decoration: none;
+            box-shadow: 0 0 8px var(--primary-glow);
+        }
+
+        .option-card:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .option-card.selected {
+            border-color: var(--primary);
+            background: var(--primary-glow);
+        }
+
+        .option-radio {
+            width: 1.25rem;
+            height: 1.25rem;
+            border-radius: 50%;
+            border: 2px solid var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .option-card.selected .option-radio {
+            border-color: var(--primary);
+        }
+
+        .option-card.selected .option-radio::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: block;
+        }
+
+        /* Real-time typographic preview */
+        .preview-container {
+            background: rgba(30, 41, 59, 0.3);
+            border-left: 3px solid var(--primary);
+            padding: 0.75rem 1rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(-4px);
+            transition: all 0.2s ease;
+        }
+
+        .preview-container.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .preview-math {
+            font-family: var(--font-mono);
+            color: var(--text-primary);
+            background: rgba(15, 23, 42, 0.4);
+            padding: 0.125rem 0.5rem;
+            border-radius: 0.25rem;
+        }
+
+        /* Live Preview Rendering Box */
+        .live-preview-box {
+            font-family: var(--font-main);
+            font-size: 1.125rem;
+            color: #818cf8;
+            margin-left: 0.5rem;
+        }
+
+        /* Virtual Math Keyboard */
+        .math-keyboard {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-bottom: 0.75rem;
+            background: rgba(15, 23, 42, 0.3);
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(51, 65, 85, 0.4);
+        }
+
+        .kb-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.35rem 0.65rem;
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+            font-family: var(--font-mono);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .kb-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Action Buttons */
+        .actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            font-size: 0.875rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border: 1px solid transparent;
+            outline: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            box-shadow: 0 0 12px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(51, 65, 85, 0.5);
+            border-color: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(51, 65, 85, 0.8);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: #ffffff;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            box-shadow: none !important;
+        }
+
+        /* Solution Drawer / Expandable Solutions */
+        .solution-panel {
+            margin-top: 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            background: rgba(15, 23, 42, 0.4);
+            overflow: hidden;
+            display: none; /* Toggled by JS */
+        }
+
+        .solution-panel.visible {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .solution-header {
+            background: rgba(51, 65, 85, 0.3);
+            padding: 1rem 1.5rem;
+            font-weight: 700;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--warning);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .solution-body {
+            padding: 1.5rem;
+            font-size: 0.9375rem;
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+
+        .solution-step {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            border-left: 2px solid var(--primary);
+            position: relative;
+        }
+
+        .solution-step::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 4px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+        }
+
+        .solution-final-answer {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* SVG Geometry for Substitution Triangles */
+        .svg-triangle-container {
+            display: flex;
+            justify-content: center;
+            margin: 1.5rem 0;
+            background: rgba(15, 23, 42, 0.2);
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+
+        /* Feedback Alerts */
+        .alert {
+            padding: 1rem 1.25rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            animation: slideIn 0.2s ease;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            color: #34d399;
+        }
+
+        .alert-error {
+            background: rgba(244, 63, 94, 0.1);
+            border: 1px solid var(--error);
+            color: #f87171;
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid var(--warning);
+            color: #fbbf24;
+        }
+
+        /* Global View Mode Grid for Full List */
+        .full-list-container {
+            display: none;
+            flex-direction: column;
+            gap: 2rem;
+            width: 100%;
+        }
+
+        .full-list-container.active {
+            display: flex;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            border-top: 1px solid var(--border-color);
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            background: var(--bg-card);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 850px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                top: 0;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+            .question-grid {
+                grid-template-columns: repeat(8, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .question-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            header {
+                padding: 1rem;
+            }
+            .content-area {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="header-title-container">
+            <h1 class="header-title">MTH 1620 - STROUP - Calculus II Test 2 practice</h1>
+            <span class="header-subtitle">Practice Portal (Integration & Limits)</span>
+        </div>
+
+        <!-- Dashboard Stats -->
+        <div class="dashboard">
+            <div class="stat-badge">
+                <div class="timer-container">
+                    <svg class="timer-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span id="timer-display" class="stat-value">00:00</span>
+                </div>
+            </div>
+            <div class="stat-badge">
+                <span class="stat-label">Progress:</span>
+                <span id="progress-display" class="stat-value">0/16</span>
+            </div>
+            <div class="stat-badge">
+                <span class="stat-label">Score:</span>
+                <span id="score-display" class="stat-value">0%</span>
+            </div>
+            
+            <!-- Mode Selector -->
+            <button id="view-mode-btn" class="toggle-btn" onclick="toggleViewMode()">
+                <span>Single View</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <div class="main-container">
+        
+        <!-- Navigation Sidebar -->
+        <aside class="sidebar">
+            <h3 class="sidebar-title">Questions</h3>
+            <div id="sidebar-grid" class="question-grid">
+                <!-- Grid buttons generated dynamically via JavaScript -->
+            </div>
+
+            <ul class="legend-list">
+                <li class="legend-item"><span class="legend-dot" style="background: var(--bg-card); border: 1px solid var(--border-color);"></span> Unanswered</li>
+                <li class="legend-item"><span class="legend-dot" style="background: var(--primary-glow); border: 1px solid var(--primary);"></span> Active Question</li>
+                <li class="legend-item"><span class="legend-dot" style="background: var(--success-glow); border: 1px solid var(--success);"></span> Correct</li>
+                <li class="legend-item"><span class="legend-dot" style="background: var(--error-glow); border: 1px solid var(--error);"></span> Incorrect</li>
+                <li class="legend-item"><span class="legend-dot" style="background: var(--warning-glow); border: 1px solid var(--warning);"></span> Correct (Missing +C)</li>
+            </ul>
+
+            <!-- Resource Links -->
+            <div class="resource-block" style="margin-top: 1.5rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                <h3 class="sidebar-title">Study Resources</h3>
+                <div class="resource-links" style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem;">
+                    <a href="file:///C:/Users/strou/.gemini/antigravity/brain/824f7872-6a0d-4991-a48d-f5d2fb088ede/media__1782396640960.pdf" target="_blank" class="resource-link">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align: middle; margin-right: 0.5rem;"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        Original PDF Test
+                    </a>
+                    <a href="file:///C:/Users/strou/.gemini/antigravity/brain/824f7872-6a0d-4991-a48d-f5d2fb088ede/media__1782396641449.pdf" target="_blank" class="resource-link">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align: middle; margin-right: 0.5rem;"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        Handwritten Answer Key
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=1zApte9kMtY&list=PLmFYNuLfLuPv3B_PnqgIXxJaUVj4HP6Rq&index=16" target="_blank" class="resource-link" style="border-color: rgba(244, 63, 94, 0.4); color: #f87171 !important;">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align: middle; margin-right: 0.5rem;"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        YouTube Review Video
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Quiz Panel -->
+        <main class="content-area">
+            
+            <!-- Focus View Container -->
+            <div id="focus-view-container">
+                <!-- Active Question Card rendered dynamically here -->
+            </div>
+
+            <!-- Full List View Container -->
+            <div id="list-view-container" class="full-list-container">
+                <!-- All 16 Question Cards rendered stacked here -->
+            </div>
+
+            <!-- End Summary Panel -->
+            <div id="quiz-summary-card" class="card" style="margin-top: 2rem;">
+                <div class="card-header">
+                    <div class="card-meta">
+                        <span class="card-category">Quiz Overview</span>
+                        <h2 class="card-title">Practice Progress Summary</h2>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                    <div class="stat-badge" style="justify-content: center; padding: 1.5rem; flex-direction: column;">
+                        <span class="stat-label">Accuracy Score</span>
+                        <span id="summary-score" style="font-size: 2rem;" class="stat-value">0%</span>
+                    </div>
+                    <div class="stat-badge" style="justify-content: center; padding: 1.5rem; flex-direction: column;">
+                        <span class="stat-label">Total Time</span>
+                        <span id="summary-time" style="font-size: 2rem;" class="stat-value">00:00</span>
+                    </div>
+                    <div class="stat-badge" style="justify-content: center; padding: 1.5rem; flex-direction: column;">
+                        <span class="stat-label">Completion Status</span>
+                        <span id="summary-completed" style="font-size: 2rem;" class="stat-value">0/16</span>
+                    </div>
+                </div>
+
+                <!-- Summary Study Resources -->
+                <div style="margin-top: 1.5rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem; text-align: center; margin-bottom: 1.5rem;">
+                    <h3 style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">Additional Study Resources</h3>
+                    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
+                        <a href="file:///C:/Users/strou/.gemini/antigravity/brain/824f7872-6a0d-4991-a48d-f5d2fb088ede/media__1782396640960.pdf" target="_blank" class="resource-link" style="padding: 0.75rem 1.25rem;">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align: middle; margin-right: 0.5rem;"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                            Original PDF Test
+                        </a>
+                        <a href="file:///C:/Users/strou/.gemini/antigravity/brain/824f7872-6a0d-4991-a48d-f5d2fb088ede/media__1782396641449.pdf" target="_blank" class="resource-link" style="padding: 0.75rem 1.25rem;">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align: middle; margin-right: 0.5rem;"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                            Handwritten Answer Key
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=1zApte9kMtY&list=PLmFYNuLfLuPv3B_PnqgIXxJaUVj4HP6Rq&index=16" target="_blank" class="resource-link" style="padding: 0.75rem 1.25rem; color: #f87171 !important; border-color: rgba(244, 63, 94, 0.4);">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align: middle; margin-right: 0.5rem;"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                            YouTube Review Video
+                        </a>
+                    </div>
+                </div>
+
+                <div class="actions" style="justify-content: center;">
+                    <button class="btn btn-primary" onclick="resetQuiz()">Restart Practice Session</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>MTH 1620 SU 23 - Professor Stroup. Calculus II Test 2 practice utility developed using native HTML5 standards.</p>
+    </footer>
+
+    <!-- JavaScript - Core Mechanics, Normalizer, Triangles, Keyboard -->
+    <script>
+        // Quiz Data Definition
+        const quizData = [
+            {
+                id: 1,
+                category: "Integration by Parts",
+                title: "Question 1: Indefinite Integral",
+                formulaText: "\\int x e^{5x} dx",
+                mathHTML: `<math display="block" class="math-expr"><mo>&int;</mo><mi>x</mi><msup><mi>e</mi><mrow><mn>5</mn><mi>x</mi></mrow></msup><mi>d</mi><mi>x</mi></math>`,
+                type: "choice",
+                choices: [
+                    "1/5*x*e^(5*x) + 1/25*e^(5*x) + C",
+                    "1/5*x*e^(5*x) - 1/25*e^(5*x) + C",
+                    "5*x*e^(5*x) - 25*e^(5*x) + C",
+                    "1/2*x^2*e^(5*x) + C"
+                ],
+                correctAnswers: ["1/5*x*e^(5*x) - 1/25*e^(5*x) + C"],
+                solutionHTML: `
+                    <div class="solution-step">
+                        <strong>Step 1: Choose Parts (LIATE rule)</strong><br>
+                        Let the algebraic part be <math><mi>u</mi><mo>=</mo><mi>x</mi></math> and the exponential part be <math><mi>d</mi><mi>v</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>5</mn><mi>x</mi></mrow></msup><mi>d</mi><mi>x</mi></math>.
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 2: Differentiate and Integrate</strong><br>
+                        Differentiating <math><mi>u</mi></math> gives: <math><mi>d</mi><mi>u</mi><mo>=</mo><mi>d</mi><mi>x</mi></math>.<br>
+                        Integrating <math><mi>d</mi><mi>v</mi></math> gives: <math><mi>v</mi><mo>=</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><msup><mi>e</mi><mrow><mn>5</mn><mi>x</mi></mrow></msup></math>.
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 3: Apply the Integration by Parts Formula</strong><br>
+                        Use the formula <math><mo>&int;</mo><mi>u</mi><mi>d</mi><mi>v</mi><mo>=</mo><mi>u</mi><mi>v</mi><mo>-</mo><mo>&int;</mo><mi>v</mi><mi>d</mi><mi>u</mi></math>:<br>
+                        <math display="block"><mo>&int;</mo><mi>x</mi><msup><mi>e</mi><mrow><mn>5</mn><mi>x</mi></mrow></msup><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mi>x</mi><msup><mi>e</mi><mrow><mn>5</mn><mi>x</mi></mrow></msup><mo>-</mo><mo>&int;</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><msup><mi>e</mi><mrow><mn>5</mn><mi>x</mi></mrow></msup><mi>d</mi><mi>x</mi></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 4: Evaluate the remaining integral</strong><br>
+                        <math display="block"><mfrac><mn>1</mn><mn>5</mn></mfrac><mi>x</mi><msup><mi>e</mi><mrow><mn>5</mn><mi>x</mi></mrow></msup><mo>-</mo><mfrac><mn>1</mn><mn>25</mn></mfrac><msup><mi>e</mi><mrow><mn>5</mn><mi>x</mi></mrow></msup><mo>+</mo><mi>C</mi></math>
+                    </div>
+                    <div class="solution-final-answer">
+                        <strong>Final Answer:</strong> <math><mfrac><mn>1</mn><mn>5</mn></mfrac><mi>x</mi><msup><mi>e</mi><mrow><mn>5</mn><mi>x</mi></mrow></msup><mo>-</mo><mfrac><mn>1</mn><mn>25</mn></mfrac><msup><mi>e</mi><mrow><mn>5</mn><mi>x</mi></mrow></msup><mo>+</mo><mi>C</mi></math> or factoring out: <math><mfrac><mrow><mo>(</mo><mn>5</mn><mi>x</mi><mo>-</mo><mn>1</mn><mo>)</mo><msup><mi>e</mi><mrow><mn>5</mn><mi>x</mi></mrow></msup></mrow><mn>25</mn></mfrac><mo>+</mo><mi>C</mi></math>
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                category: "Integration by Parts",
+                title: "Question 2: Indefinite Integral",
+                formulaText: "\\int x \\ln(x+4) dx",
+                mathHTML: `<math display="block" class="math-expr"><mo>&int;</mo><mi>x</mi><mi>ln</mi><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo><mi>d</mi><mi>x</math>`,
+                type: "choice",
+                choices: [
+                    "1/2*x^2*ln(x+4) - 1/4*x^2 - 2*x + 8*ln|x+4| + C",
+                    "1/2*x^2*ln(x+4) + 1/4*x^2 - 2*x - 8*ln|x+4| + C",
+                    "1/2*x^2*ln(x+4) - 1/4*x^2 + 2*x - 8*ln|x+4| + C",
+                    "1/2*(x^2 - 16)*ln(x+4) - 1/2*x^2 + 4*x + C"
+                ],
+                correctAnswers: ["1/2*x^2*ln(x+4) - 1/4*x^2 + 2*x - 8*ln|x+4| + C"],
+                solutionHTML: `
+                    <div class="solution-step">
+                        <strong>Step 1: Choose Parts (LIATE rule)</strong><br>
+                        Let the logarithmic part be <math><mi>u</mi><mo>=</mo><mi>ln</mi><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></math> and the algebraic part be <math><mi>d</mi><mi>v</mi><mo>=</mo><mi>x</mi><mi>d</mi><mi>x</mi></math>.
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 2: Differentiate and Integrate</strong><br>
+                        Differentiating <math><mi>u</mi></math> gives: <math><mi>d</mi><mi>u</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mi>x</mi><mo>+</mo><mn>4</mn></mrow></mfrac><mi>d</mi><mi>x</mi></math>.<br>
+                        Integrating <math><mi>d</mi><mi>v</mi></math> gives: <math><mi>v</mi><mo>=</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac></math>.
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 3: Apply the Integration by Parts Formula</strong><br>
+                        Using <math><mo>&int;</mo><mi>u</mi><mi>d</mi><mi>v</mi><mo>=</mo><mi>u</mi><mi>v</mi><mo>-</mo><mo>&int;</mo><mi>v</mi><mi>d</mi><mi>u</mi></math>:<br>
+                        <math display="block"><mo>&int;</mo><mi>x</mi><mi>ln</mi><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac><mi>ln</mi><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo><mo>-</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>&int;</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mrow><mi>x</mi><mo>+</mo><mn>4</mn></mrow></mfrac><mi>d</mi><mi>x</mi></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 4: Use Algebraic Long Division for the remaining integral</strong><br>
+                        Perform division on <math><mfrac><msup><mi>x</mi><mn>2</mn></msup><mrow><mi>x</mi><mo>+</mo><mn>4</mn></mrow></mfrac></math>:<br>
+                        <math display="block"><mfrac><msup><mi>x</mi><mn>2</mn></msup><mrow><mi>x</mi><mo>+</mo><mn>4</mn></mrow></mfrac><mo>=</mo><mi>x</mi><mo>-</mo><mn>4</mn><mo>+</mo><mfrac><mn>16</mn><mrow><mi>x</mi><mo>+</mo><mn>4</mn></mrow></mfrac></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 5: Integrate the divided terms</strong><br>
+                        <math display="block"><mo>&int;</mo><mfenced><mrow><mi>x</mi><mo>-</mo><mn>4</mn><mo>+</mo><mfrac><mn>16</mn><mrow><mi>x</mi><mo>+</mo><mn>4</mn></mrow></mfrac></mrow></mfenced><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>-</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>16</mn><mi>ln</mi><mo>|</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>|</mo></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 6: Combine all parts and simplify</strong><br>
+                        Multiply the integrated result by <math><mo>-</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math> and add the first term:<br>
+                        <math display="block"><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mi>ln</mi><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow><mn>2</mn></mfrac><mo>-</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mfenced><mrow><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>-</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>16</mn><mi>ln</mi><mo>|</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>|</mo></mrow></mfenced><mo>+</mo><mi>C</mi></math><br>
+                        <math display="block"><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>x</mi><mn>2</mn></msup><mi>ln</mi><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo><mo>-</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>-</mo><mn>8</mn><mi>ln</mi><mo>|</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>|</mo><mo>+</mo><mi>C</mi></math>
+                    </div>
+                    <div class="solution-final-answer">
+                        <strong>Final Answer:</strong> <math><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>x</mi><mn>2</mn></msup><mi>ln</mi><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo><mo>-</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>-</mo><mn>8</mn><mi>ln</mi><mo>|</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>|</mo><mo>+</mo><mi>C</mi></math>
+                    </div>
+                `
+            },
+            {
+                id: 3,
+                category: "Integration by Parts",
+                title: "Question 3: Definite Integral",
+                formulaText: "\\int_{0}^{9} e^x \\sin x dx",
+                mathHTML: `<math display="block" class="math-expr"><msubsup><mo>&int;</mo><mn>0</mn><mn>9</mn></msubsup><msup><mi>e</mi><mi>x</mi></msup><mi>sin</mi><mi>x</mi><mi>d</mi><mi>x</mi></math>`,
+                type: "choice",
+                choices: [
+                    "(e^9*(sin(9) - cos(9)) + 1)/2",
+                    "(e^9*(sin(9) + cos(9)) - 1)/2",
+                    "e^9*(sin(9) - cos(9)) + 1",
+                    "(e^9*(cos(9) - sin(9)) + 1)/2"
+                ],
+                correctAnswers: ["(e^9*(sin(9) - cos(9)) + 1)/2"],
+                solutionHTML: `
+                    <div class="solution-step">
+                        <strong>Step 1: Set up Integration by Parts (twice)</strong><br>
+                        Let <math><mi>I</mi><mo>=</mo><mo>&int;</mo><msup><mi>e</mi><mi>x</mi></msup><mi>sin</mi><mi>x</mi><mi>d</mi><mi>x</mi></math>.<br>
+                        Apply parts with <math><mi>u</mi><mo>=</mo><mi>sin</mi><mi>x</mi><mo>,</mo><mi>d</mi><mi>v</mi><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup><mi>d</mi><mi>x</mi><mo>d</mo><mo>d</mo></math>:<br>
+                        <math><mi>d</mi><mi>u</mi><mo>=</mo><mi>cos</mi><mi>x</mi><mi>d</mi><mi>x</mi><mo>,</mo><mi>v</mi><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup></math>.<br>
+                        <math display="block"><mi>I</mi><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup><mi>sin</mi><mi>x</mi><mo>-</mo><mo>&int;</mo><msup><mi>e</mi><mi>x</mi></msup><mi>cos</mi><mi>x</mi><mi>d</mi><mi>x</mi></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 2: Apply parts again on the remaining integral</strong><br>
+                        For <math><mo>&int;</mo><msup><mi>e</mi><mi>x</mi></msup><mi>cos</mi><mi>x</mi><mi>d</mi><mi>x</mi></math>, let <math><mi>u</mi><mo>=</mo><mi>cos</mi><mi>x</mi><mo>,</mo><mi>d</mi><mi>v</mi><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup><mi>d</mi><mi>x</mi></math>:<br>
+                        <math><mi>d</mi><mi>u</mi><mo>=</mo><mo>-</mo><mi>sin</mi><mi>x</mi><mi>d</mi><mi>x</mi><mo>,</mo><mi>v</mi><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup></math>.<br>
+                        <math display="block"><mo>&int;</mo><msup><mi>e</mi><mi>x</mi></msup><mi>cos</mi><mi>x</mi><mi>d</mi><mi>x</mi><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup><mi>cos</mi><mi>x</mi><mo>-</mo><mo>&int;</mo><msup><mi>e</mi><mi>x</mi></msup><mo>(</mo><mo>-</mo><mi>sin</mi><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup><mi>cos</mi><mi>x</mi><mo>+</mo><mi>I</mi></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 3: Solve algebraically for the integral I</strong><br>
+                        Substitute back into the original expression:<br>
+                        <math display="block"><mi>I</mi><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup><mi>sin</mi><mi>x</mi><mo>-</mo><mo>(</mo><msup><mi>e</mi><mi>x</mi></msup><mi>cos</mi><mi>x</mi><mo>+</mo><mi>I</mi><mo>)</mo><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup><mi>sin</mi><mi>x</mi><mo>-</mo><msup><mi>e</mi><mi>x</mi></msup><mi>cos</mi><mi>x</mi><mo>-</mo><mi>I</mi></math><br>
+                        Add <math><mi>I</mi></math> to both sides:<br>
+                        <math display="block"><mn>2</mn><mi>I</mi><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup><mo>(</mo><mi>sin</mi><mi>x</mi><mo>-</mo><mi>cos</mi><mi>x</mi><mo>)</mo><mo>&rArr;</mo><mi>I</mi><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mi>x</mi></msup><mo>(</mo><mi>sin</mi><mi>x</mi><mo>-</mo><mi>cos</mi><mi>x</mi><mo>)</mo></mrow><mn>2</mn></mfrac></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 4: Evaluate between the limits 0 and 9</strong><br>
+                        <math display="block"><msubsup><mfenced open="[" close="]"><mfrac><mrow><msup><mi>e</mi><mi>x</mi></msup><mo>(</mo><mi>sin</mi><mi>x</mi><mo>-</mo><mi>cos</mi><mi>x</mi><mo>)</mo></mrow><mn>2</mn></mfrac></mfenced><mn>0</mn><mn>9</mn></msubsup><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mn>9</mn></msup><mo>(</mo><mi>sin</mi><mn>9</mn><mo>-</mo><mi>cos</mi><mn>9</mn><mo>)</mo></mrow><mn>2</mn></mfrac><mo>-</mo><mfrac><mrow><msup><mi>e</mi><mn>0</mn></msup><mo>(</mo><mi>sin</mi><mn>0</mn><mo>-</mo><mi>cos</mi><mn>0</mn><mo>)</mo></mrow><mn>2</mn></mfrac></math><br>
+                        Since <math><msup><mi>e</mi><mn>0</mn></msup><mo>=</mo><mn>1</mn><mo>,</mo><mi>sin</mi><mn>0</mn><mo>=</mo><mn>0</mn><mo>,</mo><mi>cos</mi><mn>0</mn><mo>=</mo><mn>1</mn></math>:<br>
+                        <math display="block"><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mn>9</mn></msup><mo>(</mo><mi>sin</mi><mn>9</mn><mo>-</mo><mi>cos</mi><mn>9</mn><mo>)</mo></mrow><mn>2</mn></mfrac><mo>-</mo><mfrac><mrow><mn>1</mn><mo>(</mo><mn>0</mn><mo>-</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></mfrac><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mn>9</mn></msup><mo>(</mo><mi>sin</mi><mn>9</mn><mo>-</mo><mi>cos</mi><mn>9</mn><mo>)</mo><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac></math>
+                    </div>
+                    <div class="solution-final-answer">
+                        <strong>Final Answer:</strong> <math><mfrac><mrow><msup><mi>e</mi><mn>9</mn></msup><mo>(</mo><mi>sin</mi><mn>9</mn><mo>-</mo><mi>cos</mi><mn>9</mn><mo>)</mo><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac></math> or <math><mo>≈</mo><mn>5361.70</mn></math>
+                    </div>
+                `
+            },
+            {
+                id: 4,
+                category: "Trigonometric Integrals",
+                title: "Question 4: Indefinite Integral",
+                formulaText: "\\int \\cos^4 5x dx",
+                mathHTML: `<math display="block" class="math-expr"><mo>&int;</mo><msup><mi>cos</mi><mn>4</mn></msup><mo>(</mo><mn>5</mn><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</math>`,
+                type: "choice",
+                choices: [
+                    "3/8*x - 1/20*sin(10*x) + 1/160*sin(20*x) + C",
+                    "3/8*x + 1/2*sin(10*x) + 1/8*sin(20*x) + C",
+                    "3/8*x + 1/20*cos(10*x) + 1/160*cos(20*x) + C",
+                    "3/8*x + 1/20*sin(10*x) + 1/160*sin(20*x) + C"
+                ],
+                correctAnswers: ["3/8*x + 1/20*sin(10*x) + 1/160*sin(20*x) + C"],
+                solutionHTML: `
+                    <div class="solution-step">
+                        <strong>Step 1: Write as a squared term</strong><br>
+                        <math display="block"><mo>&int;</mo><msup><mi>cos</mi><mn>4</mn></msup><mo>(</mo><mn>5</mn><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mo>&int;</mo><msup><mrow><mo>(</mo><msup><mi>cos</mi><mn>2</mn></msup><mo>(</mo><mn>5</mn><mi>x</mi><mo>)</mo><mo>)</mo></mrow><mn>2</mn></msup><mi>d</mi><mi>x</mi></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 2: Apply half-angle identity</strong><br>
+                        <math display="block"><msup><mi>cos</mi><mn>2</mn></msup><mo>(</mo><mn>5</mn><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>cos</mi><mo>(</mo><mn>10</mn><mi>x</mi><mo>)</mo></mrow><mn>2</mn></mfrac></math><br>
+                        <math display="block"><mo>=</mo><mo>&int;</mo><mfrac><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>cos</mi><mo>(</mo><mn>10</mn><mi>x</mi><mo>)</mo><mo>)</mo></mrow><mn>2</mn></msup><mn>4</mn></mfrac><mi>d</mi><mi>x</mi><mo>=</mo><mo>&int;</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mi>cos</mi><mo>(</mo><mn>10</mn><mi>x</mi><mo>)</mo><mo>+</mo><msup><mi>cos</mi><mn>2</mn></msup><mo>(</mo><mn>10</mn><mi>x</mi><mo>)</mo></mrow><mn>4</mn></mfrac><mi>d</mi><mi>x</mi></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 3: Apply the half-angle identity on the squared term again</strong><br>
+                        <math display="block"><msup><mi>cos</mi><mn>2</mn></msup><mo>(</mo><mn>10</mn><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>cos</mi><mo>(</mo><mn>20</mn><mi>x</mi><mo>)</mo></mrow><mn>2</mn></mfrac></math><br>
+                        <math display="block"><mo>=</mo><mo>&int;</mo><mfenced><mrow><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>cos</mi><mo>(</mo><mn>10</mn><mi>x</mi><mo>)</mo><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>·</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>cos</mi><mo>(</mo><mn>20</mn><mi>x</mi><mo>)</mo></mrow><mn>2</mn></mfrac></mrow></mfenced><mi>d</mi><mi>x</mi></math><br>
+                        <math display="block"><mo>=</mo><mo>&int;</mo><mfenced><mrow><mfrac><mn>3</mn><mn>8</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>cos</mi><mo>(</mo><mn>10</mn><mi>x</mi><mo>)</mo><mo>+</mo><mfrac><mn>1</mn><mn>8</mn></mfrac><mi>cos</mi><mo>(</mo><mn>20</mn><mi>x</mi><mo>)</mo></mrow></mfenced><mi>d</mi><mi>x</mi></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 4: Integrate term-by-term</strong><br>
+                        <math display="block"><mo>=</mo><mfrac><mn>3</mn><mn>8</mn></mfrac><mi>x</mi><mo>+</mo><mfrac><mn>1</mn><mn>20</mn></mfrac><mi>sin</mi><mo>(</mo><mn>10</mn><mi>x</mi><mo>)</mo><mo>+</mo><mfrac><mn>1</mn><mn>160</mn></mfrac><mi>sin</mi><mo>(</mo><mn>20</mn><mi>x</mi><mo>)</mo><mo>+</mo><mi>C</mi></math>
+                    </div>
+                    <div class="solution-final-answer">
+                        <strong>Final Answer:</strong> <math><mfrac><mn>3</mn><mn>8</mn></mfrac><mi>x</mi><mo>+</mo><mfrac><mn>1</mn><mn>20</mn></mfrac><mi>sin</mi><mo>(</mo><mn>10</mn><mi>x</mi><mo>)</mo><mo>+</mo><mfrac><mn>1</mn><mn>160</mn></mfrac><mi>sin</mi><mo>(</mo><mn>20</mn><mi>x</mi><mo>)</mo><mo>+</mo><mi>C</mi></math>
+                    </div>
+                `
+            },
+            {
+                id: 5,
+                category: "Trigonometric Integrals",
+                title: "Question 5: Indefinite Integral",
+                formulaText: "\\int \\frac{\\cos^5 x}{\\sqrt{\\sin x}} dx",
+                mathHTML: `<math display="block" class="math-expr"><mo>&int;</mo><mfrac><mrow><msup><mi>cos</mi><mn>5</mn></msup><mi>x</mi></mrow><msqrt><mi>sin</mi><mi>x</mi></msqrt></mfrac><mi>d</mi><mi>x</mi></math>`,
+                type: "choice",
+                choices: [
+                    "2*sqrt(sin(x)) + 4/5*sin(x)^(5/2) - 2/9*sin(x)^(9/2) + C",
+                    "2*sqrt(sin(x)) - 4/5*sin(x)^(5/2) + 2/9*sin(x)^(9/2) + C",
+                    "2*sqrt(cos(x)) - 4/5*cos(x)^(5/2) + 2/9*cos(x)^(9/2) + C",
+                    "sqrt(sin(x)) - 4*sin(x)^(5/2) + 2*sin(x)^(9/2) + C"
+                ],
+                correctAnswers: ["2*sqrt(sin(x)) - 4/5*sin(x)^(5/2) + 2/9*sin(x)^(9/2) + C"],
+                solutionHTML: `
+                    <div class="solution-step">
+                        <strong>Step 1: Isolate a single cosine term</strong><br>
+                        Rewrite the numerator to set up a u-substitution:<br>
+                        <math display="block"><mo>&int;</mo><mfrac><mrow><msup><mi>cos</mi><mn>4</mn></msup><mi>x</mi><mo>·</mo><mi>cos</mi><mi>x</mi></mrow><msqrt><mi>sin</mi><mi>x</mi></msqrt></mfrac><mi>d</mi><mi>x</mi><mo>=</mo><mo>&int;</mo><mfrac><mrow><msup><mrow><mo>(</mo><mn>1</mn><mo>-</mo><msup><mi>sin</mi><mn>2</mn></msup><mi>x</mi><mo>)</mo></mrow><mn>2</mn></msup><mi>cos</mi><mi>x</mi></mrow><msqrt><mi>sin</mi><mi>x</mi></msqrt></mfrac><mi>d</mi><mi>x</mi></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 2: Apply u-substitution</strong><br>
+                        Let <math><mi>u</mi><mo>=</mo><mi>sin</mi><mi>x</mi></math>, which means <math><mi>d</mi><mi>u</mi><mo>=</mo><mi>cos</mi><mi>x</mi><mi>d</mi><mi>x</mi></math>:<br>
+                        <math display="block"><mo>&int;</mo><mfrac><msup><mrow><mo>(</mo><mn>1</mn><mo>-</mo><msup><mi>u</mi><mn>2</mn></msup><mo>)</mo></mrow><mn>2</mn></msup><msup><mi>u</mi><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup></mfrac><mi>d</mi><mi>u</mi><mo>=</mo><mo>&int;</mo><mfrac><mrow><mn>1</mn><mo>-</mo><mn>2</mn><msup><mi>u</mi><mn>2</mn></msup><mo>+</mo><msup><mi>u</mi><mn>4</mn></msup></mrow><msup><mi>u</mi><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup></mfrac><mi>d</mi><mi>u</mi></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 3: Split and write with fractional exponents</strong><br>
+                        <math display="block"><mo>&int;</mo><mo>(</mo><msup><mi>u</mi><mrow><mo>-</mo><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup><mo>-</mo><mn>2</mn><msup><mi>u</mi><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup><mo>+</mo><msup><mi>u</mi><mrow><mn>7</mn><mo>/</mo><mn>2</mn></mrow></msup><mo>)</mo><mi>d</mi><mi>u</mi></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 4: Integrate using the power rule</strong><br>
+                        <math display="block"><mo>=</mo><mn>2</mn><msup><mi>u</mi><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup><mo>-</mo><mn>2</mn><mfenced><mrow><mfrac><mn>2</mn><mn>5</mn></mfrac><msup><mi>u</mi><mrow><mn>5</mn><mo>/</mo><mn>2</mn></mrow></msup></mrow></mfenced><mo>+</mo><mfrac><mn>2</mn><mn>9</mn></mfrac><msup><mi>u</mi><mrow><mn>9</mn><mo>/</mo><mn>2</mn></mrow></msup><mo>+</mo><mi>C</mi></math><br>
+                        <math display="block"><mo>=</mo><mn>2</mn><msup><mi>u</mi><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup><mo>-</mo><mfrac><mn>4</mn><mn>5</mn></mfrac><msup><mi>u</mi><mrow><mn>5</mn><mo>/</mo><mn>2</mn></mrow></msup><mo>+</mo><mfrac><mn>2</mn><mn>9</mn></mfrac><msup><mi>u</mi><mrow><mn>9</mn><mo>/</mo><mn>2</mn></mrow></msup><mo>+</mo><mi>C</mi></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 5: Substitute back u = sin x</strong><br>
+                        <math display="block"><mo>=</mo><mn>2</mn><msqrt><mi>sin</mi><mi>x</mi></msqrt><mo>-</mo><mfrac><mn>4</mn><mn>5</mn></mfrac><msup><mi>sin</mi><mrow><mn>5</mn><mo>/</mo><mn>2</mn></mrow></msup><mi>x</mi><mo>+</mo><mfrac><mn>2</mn><mn>9</mn></mfrac><msup><mi>sin</mi><mrow><mn>9</mn><mo>/</mo><mn>2</mn></mrow></msup><mi>x</mi><mo>+</mo><mi>C</mi></math>
+                    </div>
+                    <div class="solution-final-answer">
+                        <strong>Final Answer:</strong> <math><mn>2</mn><msqrt><mi>sin</mi><mi>x</mi></msqrt><mo>-</mo><mfrac><mn>4</mn><mn>5</mn></mfrac><msup><mrow><mo>(</mo><mi>sin</mi><mi>x</mi><mo>)</mo></mrow><mrow><mn>5</mn><mo>/</mo><mn>2</mn></mrow></msup><mo>+</mo><mfrac><mn>2</mn><mn>9</mn></mfrac><msup><mrow><mo>(</mo><mi>sin</mi><mi>x</mi><mo>)</mo></mrow><mrow><mn>9</mn><mo>/</mo><mn>2</mn></mrow></msup><mo>+</mo><mi>C</mi></math>
+                    </div>
+                `
+            },
+            {
+                id: 6,
+                category: "Trigonometric Integrals",
+                title: "Question 6: Definite Integral",
+                formulaText: "\\int_{0}^{\\pi/6} (\\tan x)^2 dx",
+                mathHTML: `<math display="block" class="math-expr"><msubsup><mo>&int;</mo><mn>0</mn><mrow><mi>&pi;</mi><mo>/</mo><mn>6</mn></mrow></msubsup><msup><mrow><mo>(</mo><mi>tan</mi><mi>x</mi><mo>)</mo></mrow><mn>2</mn></msup><mi>d</mi><mi>x</mi></math>`,
+                type: "choice",
+                choices: [
+                    "1/sqrt(3) + pi/6",
+                    "sqrt(3) - pi/6",
+                    "1/sqrt(3) - pi/6",
+                    "sqrt(3)/3 - pi/3"
+                ],
+                correctAnswers: ["1/sqrt(3) - pi/6"],
+                solutionHTML: `
+                    <div class="solution-step">
+                        <strong>Step 1: Use trigonometric identity</strong><br>
+                        Recall <math><msup><mi>tan</mi><mn>2</mn></msup><mi>x</mi><mo>=</mo><msup><mi>sec</mi><mn>2</mn></msup><mi>x</mi><mo>-</mo><mn>1</mn></math>:<br>
+                        <math display="block"><msubsup><mo>&int;</mo><mn>0</mn><mrow><mi>&pi;</mi><mo>/</mo><mn>6</mn></mrow></msubsup><mo>(</mo><msup><mi>sec</mi><mn>2</mn></msup><mi>x</mi><mo>-</mo><mn>1</mn><mo>)</mo><mi>d</mi><mi>x</mi></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 2: Find antiderivatives</strong><br>
+                        The integral of <math><msup><mi>sec</mi><mn>2</mn></msup><mi>x</mi></math> is <math><mi>tan</mi><mi>x</mi></math>, and the integral of <math><mn>1</mn></math> is <math><mi>x</mi></math>:<br>
+                        <math display="block"><msubsup><mfenced open="[" close="]"><mrow><mi>tan</mi><mi>x</mi><mo>-</mo><mi>x</mi></mrow></mfenced><mn>0</mn><mrow><mi>&pi;</mi><mo>/</mo><mn>6</mn></mrow></msubsup></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 3: Evaluate limits</strong><br>
+                        Upper limit <math><mi>x</mi><mo>=</mo><mi>&pi;</mi><mo>/</mo><mn>6</mn></math>: <math><mi>tan</mi><mo>(</mo><mi>&pi;</mi><mo>/</mo><mn>6</mn><mo>)</mo><mo>-</mo><mfrac><mi>&pi;</mi><mn>6</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>3</mn></msqrt></mfrac><mo>-</mo><mfrac><mi>&pi;</mi><mn>6</mn></mfrac></math>.<br>
+                        Lower limit <math><mi>x</mi><mo>=</mo><mn>0</mn></math>: <math><mi>tan</mi><mn>0</mn><mo>-</mo><mn>0</mn><mo>=</mo><mn>0</mn></math>.<br>
+                        <math display="block"><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>3</mn></msqrt></mfrac><mo>-</mo><mfrac><mi>&pi;</mi><mn>6</mn></mfrac></math>
+                    </div>
+                    <div class="solution-final-answer">
+                        <strong>Final Answer:</strong> <math><mfrac><mn>1</mn><msqrt><mn>3</mn></msqrt></mfrac><mo>-</mo><mfrac><mi>&pi;</mi><mn>6</mn></mfrac></math> (or <math><mfrac><msqrt><mn>3</mn></msqrt><mn>3</mn></mfrac><mo>-</mo><mfrac><mi>&pi;</mi><mn>6</mn></mfrac></math>) <math><mo>≈</mo><mn>0.0538</mn></math>
+                    </div>
+                `
+            },
+            {
+                id: 7,
+                category: "Trigonometric Substitution",
+                title: "Question 7: Indefinite Integral",
+                formulaText: "\\int \\frac{1}{(16 - x^2)^{3/2}} dx",
+                mathHTML: `<math display="block" class="math-expr"><mo>&int;</mo><mfrac><mn>1</mn><msup><mrow><mo>(</mo><mn>16</mn><mo>-</mo><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></mrow><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></mfrac><mi>d</mi><mi>x</mi></math>`,
+                type: "choice",
+                choices: [
+                    "x/(16*sqrt(16 - x^2)) + C",
+                    "1/sqrt(16 - x^2) + C",
+                    "x/sqrt(16 - x^2) + C",
+                    "x/(16*(16 - x^2)) + C"
+                ],
+                correctAnswers: ["x/(16*sqrt(16 - x^2)) + C"],
+                solutionHTML: `
+                    <div class="solution-step">
+                        <strong>Step 1: Set up Trig Substitution</strong><br>
+                        For terms of the form <math><msup><mi>a</mi><mn>2</mn></msup><mo>-</mo><msup><mi>x</mi><mn>2</mn></msup></math>, use sine substitution.<br>
+                        Let <math><mi>x</mi><mo>=</mo><mn>4</mn><mi>sin</mi><mi>&theta;</mi><mo>&rArr;</mo><mi>d</mi><mi>x</mi><mo>=</mo><mn>4</mn><mi>cos</mi><mi>&theta;</mi><mi>d</mi><mi>&theta;</mi></math>.<br>
+                        The angle is <math><mi>&theta;</mi><mo>=</mo><msup><mi>sin</mi><mrow><mo>-</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>/</mo><mn>4</mn><mo>)</mo></math>.
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 2: Substitute into the integral</strong><br>
+                        Substitute <math><mi>x</mi></math> and <math><mi>d</mi><mi>x</mi></math> into the formula:<br>
+                        <math display="block"><mo>&int;</mo><mfrac><mrow><mn>4</mn><mi>cos</mi><mi>&theta;</mi><mi>d</mi><mi>&theta;</mi></mrow><msup><mrow><mo>(</mo><mn>16</mn><mo>-</mo><mn>16</mn><msup><mi>sin</mi><mn>2</mn></msup><mi>&theta;</mi><mo>)</mo></mrow><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></mfrac><mo>=</mo><mo>&int;</mo><mfrac><mrow><mn>4</mn><mi>cos</mi><mi>&theta;</mi><mi>d</mi><mi>&theta;</mi></mrow><msup><mrow><mo>(</mo><mn>16</mn><msup><mi>cos</mi><mn>2</mn></msup><mi>&theta;</mi><mo>)</mo></mrow><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></mfrac></math><br>
+                        Simplify the denominator:<br>
+                        <math display="block"><msup><mrow><mo>(</mo><mn>16</mn><msup><mi>cos</mi><mn>2</mn></msup><mi>&theta;</mi><mo>)</mo></mrow><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup><mo>=</mo><msup><mn>4</mn><mn>3</mn></msup><msup><mi>cos</mi><mn>3</mn></msup><mi>&theta;</mi><mo>=</mo><mn>64</mn><msup><mi>cos</mi><mn>3</mn></msup><mi>&theta;</mi></math><br>
+                        The integral becomes:<br>
+                        <math display="block"><mo>&int;</mo><mfrac><mrow><mn>4</mn><mi>cos</mi><mi>&theta;</mi></mrow><mrow><mn>64</mn><msup><mi>cos</mi><mn>3</mn></msup><mi>&theta;</mi></mrow></mfrac><mi>d</mi><mi>&theta;</mi><mo>=</mo><mfrac><mn>1</mn><mn>16</mn></mfrac><mo>&int;</mo><mfrac><mn>1</mn><mrow><msup><mi>cos</mi><mn>2</mn></msup><mi>&theta;</mi></mrow></mfrac><mi>d</mi><mi>&theta;</mi><mo>=</mo><mfrac><mn>1</mn><mn>16</mn></mfrac><mo>&int;</mo><msup><mi>sec</mi><mn>2</mn></msup><mi>&theta;</mi><mi>d</mi><mi>&theta;</mi></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 3: Integrate and prepare triangle return</strong><br>
+                        <math display="block"><mo>&int;</mo><msup><mi>sec</mi><mn>2</mn></msup><mi>&theta;</mi><mi>d</mi><mi>&theta;</mi><mo>=</mo><mi>tan</mi><mi>&theta;</mi><mo>&rArr;</mo><mfrac><mn>1</mn><mn>16</mn></mfrac><mi>tan</mi><mi>&theta;</mi><mo>+</mo><mi>C</mi></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 4: Use reference right triangle to convert back to x</strong><br>
+                        Using <math><mi>sin</mi><mi>&theta;</mi><mo>=</mo><mfrac><mi>x</mi><mn>4</mn></mfrac><mo>=</mo><mfrac><mtext>Opposite</mtext><mtext>Hypotenuse</mtext></mfrac></math>:
+                        <div class="svg-triangle-container">
+                            <svg width="200" height="120" viewBox="0 0 200 120">
+                                <polygon points="30,100 170,100 170,20" fill="none" stroke="var(--text-primary)" stroke-width="2"/>
+                                <rect x="160" y="90" width="10" height="10" fill="none" stroke="var(--text-primary)" stroke-width="1"/>
+                                <text x="100" y="115" fill="var(--text-secondary)" font-size="12" text-anchor="middle">&radic;(16 - x&sup2;) (Adj)</text>
+                                <text x="182" y="65" fill="var(--text-secondary)" font-size="12">x (Opp)</text>
+                                <text x="90" y="50" fill="var(--text-secondary)" font-size="12" transform="rotate(-30, 90, 50)">4 (Hyp)</text>
+                                <text x="50" y="95" fill="var(--primary)" font-weight="bold" font-size="14">&theta;</text>
+                            </svg>
+                        </div>
+                        From the triangle: <math><mi>tan</mi><mi>&theta;</mi><mo>=</mo><mfrac><mtext>Opposite</mtext><mtext>Adjacent</mtext></mfrac><mo>=</mo><mfrac><mi>x</mi><msqrt><mrow><mn>16</mn><mo>-</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mfrac></math>.
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 5: Substitute back</strong><br>
+                        <math display="block"><mfrac><mn>1</mn><mn>16</mn></mfrac><mi>tan</mi><mi>&theta;</mi><mo>+</mo><mi>C</mi><mo>=</mo><mfrac><mi>x</mi><mrow><mn>16</mn><msqrt><mrow><mn>16</mn><mo>-</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>+</mo><mi>C</mi></math>
+                    </div>
+                    <div class="solution-final-answer">
+                        <strong>Final Answer:</strong> <math><mfrac><mi>x</mi><mrow><mn>16</mn><msqrt><mrow><mn>16</mn><mo>-</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>+</mo><mi>C</mi></math>
+                    </div>
+                `
+            },
+            {
+                id: 8,
+                category: "Trigonometric Substitution",
+                title: "Question 8: Indefinite Integral",
+                formulaText: "\\int \\frac{3x^2}{(9 + x^2)^2} dx",
+                mathHTML: `<math display="block" class="math-expr"><mo>&int;</mo><mfrac><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><msup><mrow><mo>(</mo><mn>9</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></mrow><mn>2</mn></msup></mfrac><mi>d</mi><mi>x</mi></math>`,
+                type: "choice",
+                choices: [
+                    "1/2*arctan(x/3) + 3*x/(2*(9 + x^2)) + C",
+                    "arctan(x/3) - 3*x/(9 + x^2) + C",
+                    "1/2*arcsin(x/3) - 3*x/(2*(9 - x^2)) + C",
+                    "1/2*arctan(x/3) - 3*x/(2*(9 + x^2)) + C"
+                ],
+                correctAnswers: ["1/2*arctan(x/3) - 3*x/(2*(9 + x^2)) + C"],
+                solutionHTML: `
+                    <div class="solution-step">
+                        <strong>Step 1: Set up Trig Substitution</strong><br>
+                        For terms of the form <math><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></math>, use tangent substitution.<br>
+                        Let <math><mi>x</mi><mo>=</mo><mn>3</mn><mi>tan</mi><mi>&theta;</mi><mo>&rArr;</mo><mi>d</mi><mi>x</mi><mo>=</mo><mn>3</mn><msup><mi>sec</mi><mn>2</mn></msup><mi>&theta;</mi><mi>d</mi><mi>&theta;</mi></math>.<br>
+                        The angle is <math><mi>&theta;</mi><mo>=</mo><msup><mi>tan</mi><mrow><mo>-</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>/</mo><mn>3</mn><mo>)</mo></math>.
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 2: Substitute and simplify</strong><br>
+                        Substitute <math><mi>x</mi></math> and <math><mi>d</mi><mi>x</mi></math> into the expression:<br>
+                        <math display="block"><mo>&int;</mo><mfrac><mrow><mn>3</mn><msup><mrow><mo>(</mo><mn>3</mn><mi>tan</mi><mi>&theta;</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>·</mo><mn>3</mn><msup><mi>sec</mi><mn>2</mn></msup><mi>&theta;</mi><mi>d</mi><mi>&theta;</mi></mrow><msup><mrow><mo>(</mo><mn>9</mn><mo>+</mo><mn>9</mn><msup><mi>tan</mi><mn>2</mn></msup><mi>&theta;</mi><mo>)</mo></mrow><mn>2</mn></msup></mfrac><mo>=</mo><mo>&int;</mo><mfrac><mrow><mn>81</mn><msup><mi>tan</mi><mn>2</mn></msup><mi>&theta;</mi><msup><mi>sec</mi><mn>2</mn></msup><mi>&theta;</mi><mi>d</mi><mi>&theta;</mi></mrow><msup><mrow><mo>(</mo><mn>9</mn><msup><mi>sec</mi><mn>2</mn></msup><mi>&theta;</mi><mo>)</mo></mrow><mn>2</mn></msup></mfrac></math><br>
+                        Simplify denominator: <math><msup><mrow><mo>(</mo><mn>9</mn><msup><mi>sec</mi><mn>2</mn></msup><mi>&theta;</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>81</mn><msup><mi>sec</mi><mn>4</mn></msup><mi>&theta;</mi></math>:<br>
+                        <math display="block"><mo>=</mo><mo>&int;</mo><mfrac><mrow><mn>81</mn><msup><mi>tan</mi><mn>2</mn></msup><mi>&theta;</mi><msup><mi>sec</mi><mn>2</mn></msup><mi>&theta;</mi></mrow><mrow><mn>81</mn><msup><mi>sec</mi><mn>4</mn></msup><mi>&theta;</mi></mrow></mfrac><mi>d</mi><mi>&theta;</mi><mo>=</mo><mo>&int;</mo><mfrac><mrow><msup><mi>tan</mi><mn>2</mn></msup><mi>&theta;</mi></mrow><mrow><msup><mi>sec</mi><mn>2</mn></msup><mi>&theta;</mi></mrow></mfrac><mi>d</mi><mi>&theta;</mi></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 3: Simplify trigonometric terms</strong><br>
+                        <math display="block"><mfrac><mrow><msup><mi>tan</mi><mn>2</mn></msup><mi>&theta;</mi></mrow><mrow><msup><mi>sec</mi><mn>2</mn></msup><mi>&theta;</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><mi>sin</mi><mn>2</mn></msup><mi>&theta;</mi><mo>/</mo><msup><mi>cos</mi><mn>2</mn></msup><mi>&theta;</mi></mrow><mrow><mn>1</mn><mo>/</mo><msup><mi>cos</mi><mn>2</mn></msup><mi>&theta;</mi></mrow></mfrac><mo>=</mo><msup><mi>sin</mi><mn>2</mn></msup><mi>&theta;</mi></math><br>
+                        So the integral becomes:<br>
+                        <math display="block"><mo>&int;</mo><msup><mi>sin</mi><mn>2</mn></msup><mi>&theta;</mi><mi>d</mi><mi>&theta;</mi><mo>=</mo><mo>&int;</mo><mfenced><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>-</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>cos</mi><mn>2</mn><mi>&theta;</mi></mrow></mfenced><mi>d</mi><mi>&theta;</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>&theta;</mi><mo>-</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mi>sin</mi><mn>2</mn><mi>&theta;</mi><mo>+</mo><mi>C</mi></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 4: Rewrite double-angle terms and prepare triangle return</strong><br>
+                        Use double-angle identity: <math><mi>sin</mi><mn>2</mn><mi>&theta;</mi><mo>=</mo><mn>2</mn><mi>sin</mi><mi>&theta;</mi><mi>cos</mi><mi>&theta;</mi></math>:<br>
+                        <math display="block"><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>&theta;</mi><mo>-</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>sin</mi><mi>&theta;</mi><mi>cos</mi><mi>&theta;</mi><mo>+</mo><mi>C</mi></math><br>
+                        Using <math><mi>tan</mi><mi>&theta;</mi><mo>=</mo><mfrac><mi>x</mi><mn>3</mn></mfrac><mo>=</mo><mfrac><mtext>Opposite</mtext><mtext>Adjacent</mtext></mfrac></math>:
+                        <div class="svg-triangle-container">
+                            <svg width="200" height="120" viewBox="0 0 200 120">
+                                <polygon points="30,100 170,100 170,20" fill="none" stroke="var(--text-primary)" stroke-width="2"/>
+                                <rect x="160" y="90" width="10" height="10" fill="none" stroke="var(--text-primary)" stroke-width="1"/>
+                                <text x="100" y="115" fill="var(--text-secondary)" font-size="12" text-anchor="middle">3 (Adj)</text>
+                                <text x="182" y="65" fill="var(--text-secondary)" font-size="12">x (Opp)</text>
+                                <text x="90" y="50" fill="var(--text-secondary)" font-size="12" transform="rotate(-30, 90, 50)">&radic;(9 + x&sup2;) (Hyp)</text>
+                                <text x="50" y="95" fill="var(--primary)" font-weight="bold" font-size="14">&theta;</text>
+                            </svg>
+                        </div>
+                        From the triangle: <math><mi>sin</mi><mi>&theta;</mi><mo>=</mo><mfrac><mi>x</mi><msqrt><mrow><mn>9</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mfrac></math> and <math><mi>cos</mi><mi>&theta;</mi><mo>=</mo><mfrac><mn>3</mn><msqrt><mrow><mn>9</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mfrac></math>.
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 5: Substitute terms back</strong><br>
+                        <math display="block"><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>tan</mi><mrow><mo>-</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>/</mo><mn>3</mn><mo>)</mo><mo>-</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mfenced><mrow><mfrac><mi>x</mi><msqrt><mrow><mn>9</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mfrac></mrow></mfenced><mfenced><mrow><mfrac><mn>3</mn><msqrt><mrow><mn>9</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mfrac></mrow></mfenced><mo>+</mo><mi>C</mi></math><br>
+                        <math display="block"><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>tan</mi><mrow><mo>-</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>/</mo><mn>3</mn><mo>)</mo><mo>-</mo><mfrac><mrow><mn>3</mn><mi>x</mi></mrow><mrow><mn>2</mn><mo>(</mo><mn>9</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></mrow></mfrac><mo>+</mo><mi>C</mi></math>
+                    </div>
+                    <div class="solution-final-answer">
+                        <strong>Final Answer:</strong> <math><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>tan</mi><mrow><mo>-</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>x</mi><mo>/</mo><mn>3</mn><mo>)</mo><mo>-</mo><mfrac><mrow><mn>3</mn><mi>x</mi></mrow><mrow><mn>2</mn><mo>(</mo><mn>9</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></mrow></mfrac><mo>+</mo><mi>C</mi></math>
+                    </div>
+                `
+            },
+            {
+                id: 9,
+                category: "Partial Fractions",
+                title: "Question 9: Indefinite Integral",
+                formulaText: "\\int \\frac{12x^2 + 2x - 9}{x^3 + x^2} dx",
+                mathHTML: `<math display="block" class="math-expr"><mo>&int;</mo><mfrac><mrow><mn>12</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>-</mo><mn>9</mn></mrow><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mi>d</mi><mi>x</mi></math>`,
+                type: "choice",
+                choices: [
+                    "11*ln|x| - 9/x + ln|x+1| + C",
+                    "11*ln|x| + 9/x + ln|x+1| + C",
+                    "12*ln|x| + 9/x + ln|x+1| + C",
+                    "11*ln|x| + 9/x^2 + ln|x+1| + C"
+                ],
+                correctAnswers: ["11*ln|x| + 9/x + ln|x+1| + C"],
+                solutionHTML: `
+                    <div class="solution-step">
+                        <strong>Step 1: Factor the denominator</strong><br>
+                        The denominator is <math><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></math>.
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 2: Set up Partial Fraction Decomposition</strong><br>
+                        For repeated linear factor <math><msup><mi>x</mi><mn>2</mn></msup></math> and linear factor <math><mi>x</mi><mo>+</mo><mn>1</mn></math>:<br>
+                        <math display="block"><mfrac><mrow><mn>12</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>-</mo><mn>9</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mi>A</mi><mi>x</mi></mfrac><mo>+</mo><mfrac><mi>B</mi><msup><mi>x</mi><mn>2</mn></msup></mfrac><mo>+</mo><mfrac><mi>C</mi><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 3: Solve for coefficients A, B, and C</strong><br>
+                        Clear denominators:<br>
+                        <math display="block"><mn>12</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>-</mo><mn>9</mn><mo>=</mo><mi>A</mi><mi>x</mi><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>+</mo><mi>B</mi><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>+</mo><mi>C</mi><msup><mi>x</mi><mn>2</mn></msup></math><br>
+                        Let <math><mi>x</mi><mo>=</mo><mn>0</mn></math>:<br>
+                        <math display="block"><mo>-</mo><mn>9</mn><mo>=</mo><mi>B</mi><mo>(</mo><mn>1</mn><mo>)</mo><mo>&rArr;</mo><mi>B</mi><mo>=</mo><mo>-</mo><mn>9</mn></math><br>
+                        Let <math><mi>x</mi><mo>=</mo><mo>-</mo><mn>1</mn></math>:<br>
+                        <math display="block"><mn>12</mn><msup><mrow><mo>(</mo><mo>-</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo>(</mo><mo>-</mo><mn>1</mn><mo>)</mo><mo>-</mo><mn>9</mn><mo>=</mo><mi>C</mi><msup><mrow><mo>(</mo><mo>-</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>&rArr;</mo><mn>12</mn><mo>-</mo><mn>2</mn><mo>-</mo><mn>9</mn><mo>=</mo><mi>C</mi><mo>&rArr;</mo><mi>C</mi><mo>=</mo><mn>1</mn></math><br>
+                        Equate the <math><msup><mi>x</mi><mn>2</mn></msup></math> coefficients:<br>
+                        <math display="block"><mn>12</mn><mo>=</mo><mi>A</mi><mo>+</mo><mi>C</mi><mo>&rArr;</mo><mn>12</mn><mo>=</mo><mi>A</mi><mo>+</mo><mn>1</mn><mo>&rArr;</mo><mi>A</mi><mo>=</mo><mn>11</mn></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 4: Reassemble and Integrate</strong><br>
+                        Substitute coefficients back and integrate:<br>
+                        <math display="block"><mo>&int;</mo><mfenced><mrow><mfrac><mn>11</mn><mi>x</mi></mfrac><mo>-</mo><mfrac><mn>9</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></mfenced><mi>d</mi><mi>x</mi><mo>=</mo><mn>11</mn><mi>ln</mi><mo>|</mo><mi>x</mi><mo>|</mo><mo>-</mo><mn>9</mn><mfenced><mfrac><msup><mi>x</mi><mrow><mo>-</mo><mn>1</mn></mrow></msup><mrow><mo>-</mo><mn>1</mn></mrow></mfrac></mfenced><mo>+</mo><mi>ln</mi><mo>|</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>|</mo><mo>+</mo><mi>C</mi></math><br>
+                        <math display="block"><mo>=</mo><mn>11</mn><mi>ln</mi><mo>|</mo><mi>x</mi><mo>|</mo><mo>+</mo><mfrac><mn>9</mn><mi>x</mi></mfrac><mo>+</mo><mi>ln</mi><mo>|</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>|</mo><mo>+</mo><mi>C</mi></math>
+                    </div>
+                    <div class="solution-final-answer">
+                        <strong>Final Answer:</strong> <math><mn>11</mn><mi>ln</mi><mo>|</mo><mi>x</mi><mo>|</mo><mo>+</mo><mfrac><mn>9</mn><mi>x</mi></mfrac><mo>+</mo><mi>ln</mi><mo>|</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>|</mo><mo>+</mo><mi>C</mi></math>
+                    </div>
+                `
+            },
+            {
+                id: 10,
+                category: "Partial Fractions",
+                title: "Question 10: Definite Integral",
+                formulaText: "\\int_{1}^{3} \\frac{x+1}{x^3 + x} dx",
+                mathHTML: `<math display="block" class="math-expr"><msubsup><mo>&int;</mo><mn>1</mn><mn>3</mn></msubsup><mfrac><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mi>x</mi></mrow></mfrac><mi>d</mi><mi>x</mi></math>`,
+                type: "choice",
+                choices: [
+                    "ln(3) - 1/2*ln(10) + arctan(3) - 1/2*ln(2) + pi/4",
+                    "ln(3) - 1/2*ln(10) + arctan(3) + 1/2*ln(2) - pi/4",
+                    "ln(3) - ln(10) + arctan(3) + ln(2) - pi/4",
+                    "ln(3) - 1/2*ln(10) - pi/4"
+                ],
+                correctAnswers: ["ln(3) - 1/2*ln(10) + arctan(3) + 1/2*ln(2) - pi/4"],
+                solutionHTML: `
+                    <div class="solution-step">
+                        <strong>Step 1: Set up Partial Fractions</strong><br>
+                        Factor the denominator: <math><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mi>x</mi><mo>=</mo><mi>x</mi><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>)</mo></math>.<br>
+                        <math display="block"><mfrac><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mrow><mi>x</mi><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mi>A</mi><mi>x</mi></mfrac><mo>+</mo><mfrac><mrow><mi>B</mi><mi>x</mi><mo>+</mo><mi>C</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></mfrac></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 2: Solve for coefficients A, B, and C</strong><br>
+                        Clear denominators:<br>
+                        <math display="block"><mi>x</mi><mo>+</mo><mn>1</mn><mo>=</mo><mi>A</mi><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>)</mo><mo>+</mo><mo>(</mo><mi>B</mi><mi>x</mi><mo>+</mo><mi>C</mi><mo>)</mo><mi>x</mi><mo>=</mo><mo>(</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo>)</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi><mi>x</mi><mo>+</mo><mi>A</mi></math><br>
+                        Equating coefficients:<br>
+                        - Constant term: <math><mi>A</mi><mo>=</mo><mn>1</mn></math><br>
+                        - <math><mi>x</mi></math> coefficient: <math><mi>C</mi><mo>=</mo><mn>1</mn></math><br>
+                        - <math><msup><mi>x</mi><mn>2</mn></msup></math> coefficient: <math><mi>A</mi><mo>+</mo><mi>B</mi><mo>=</mo><mn>0</mn><mo>&rArr;</mo><mi>B</mi><mo>=</mo><mo>-</mo><mn>1</mn></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 3: Reassemble the integrand and integrate</strong><br>
+                        <math display="block"><mo>&int;</mo><mfenced><mrow><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>+</mo><mfrac><mrow><mo>-</mo><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></mfenced><mi>d</mi><mi>x</mi><mo>=</mo><mo>&int;</mo><mfenced><mrow><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>-</mo><mfrac><mi>x</mi><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></mfenced><mi>d</mi><mi>x</mi></math><br>
+                        <math display="block"><mo>=</mo><mi>ln</mi><mo>|</mo><mi>x</mi><mo>|</mo><mo>-</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ln</mi><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>)</mo><mo>+</mo><msup><mi>tan</mi><mrow><mo>-</mo><mn>1</mn></mrow></msup><mi>x</mi></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 4: Evaluate between the limits 1 and 3</strong><br>
+                        Evaluate upper limit (<math><mi>x</mi><mo>=</mo><mn>3</mn></math>):<br>
+                        <math display="block"><msub><mi>F</mi><mtext>upper</mtext></msub><mo>=</mo><mi>ln</mi><mn>3</mn><mo>-</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ln</mi><mn>10</mn><mo>+</mo><msup><mi>tan</mi><mrow><mo>-</mo><mn>1</mn></mrow></msup><mn>3</mn></math><br>
+                        Evaluate lower limit (<math><mi>x</mi><mo>=</mo><mn>1</mn></math>):<br>
+                        <math display="block"><msub><mi>F</mi><mtext>lower</mtext></msub><mo>=</mo><mi>ln</mi><mn>1</mn><mo>-</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ln</mi><mn>2</mn><mo>+</mo><msup><mi>tan</mi><mrow><mo>-</mo><mn>1</mn></mrow></msup><mn>1</mn><mo>=</mo><mn>0</mn><mo>-</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ln</mi><mn>2</mn><mo>+</mo><mfrac><mi>&pi;</mi><mn>4</mn></mfrac></math><br>
+                        Subtract limits:<br>
+                        <math display="block"><mo>=</mo><mi>ln</mi><mn>3</mn><mo>-</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ln</mi><mn>10</mn><mo>+</mo><msup><mi>tan</mi><mrow><mo>-</mo><mn>1</mn></mrow></msup><mn>3</mn><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ln</mi><mn>2</mn><mo>-</mo><mfrac><mi>&pi;</mi><mn>4</mn></mfrac></math>
+                    </div>
+                    <div class="solution-final-answer">
+                        <strong>Final Answer:</strong> <math><mi>ln</mi><mn>3</mn><mo>-</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ln</mi><mn>10</mn><mo>+</mo><msup><mi>tan</mi><mrow><mo>-</mo><mn>1</mn></mrow></msup><mn>3</mn><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ln</mi><mn>2</mn><mo>-</mo><mfrac><mi>&pi;</mi><mn>4</mn></mfrac></math> <math><mo>≈</mo><mn>0.7302</mn></math>
+                    </div>
+                `
+            },
+            {
+                id: 11,
+                category: "Limits & L'Hopital's Rule",
+                title: "Question 11: Evaluate the Limit",
+                formulaText: "\\lim_{x \\to 0} \\frac{\\sin 5x}{\\sin 7x}",
+                mathHTML: `<math display="block" class="math-expr"><munder><mi>lim</mi><mrow><mi>x</mi><mo>&rarr;</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>sin</mi><mn>5</mn><mi>x</mi></mrow><mrow><mi>sin</mi><mn>7</mn><mi>x</mi></mrow></mfrac></math>`,
+                type: "choice",
+                choices: ["7/5", "0", "5/7", "1"],
+                correctAnswers: ["5/7"],
+                solutionHTML: `
+                    <div class="solution-step">
+                        <strong>Step 1: Analyze the limit form</strong><br>
+                        Plugging in <math><mi>x</mi><mo>=</mo><mn>0</mn></math> yields:<br>
+                        <math display="block"><mfrac><mrow><mi>sin</mi><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mrow><mi>sin</mi><mo>(</mo><mn>0</mn><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mn>0</mn><mn>0</mn></mfrac></math><br>
+                        This is an indeterminate form, meaning we can apply L'Hopital's Rule.
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 2: Apply L'Hopital's Rule</strong><br>
+                        Take the derivatives of both the numerator and the denominator with respect to <math><mi>x</mi></math>:<br>
+                        <math display="block"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>(</mo><mi>sin</mi><mn>5</mn><mi>x</mi><mo>)</mo><mo>=</mo><mn>5</mn><mi>cos</mi><mn>5</mn><mi>x</mi></math><br>
+                        <math display="block"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>(</mo><mi>sin</mi><mn>7</mn><mi>x</mi><mo>)</mo><mo>=</mo><mn>7</mn><mi>cos</mi><mn>7</mn><mi>x</mi></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 3: Evaluate the new limit</strong><br>
+                        <math display="block"><munder><mi>lim</mi><mrow><mi>x</mi><mo>&rarr;</mo><mn>0</mn></mrow></munder><mfrac><mrow><mn>5</mn><mi>cos</mi><mn>5</mn><mi>x</mi></mrow><mrow><mn>7</mn><mi>cos</mi><mn>7</mn><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>5</mn><mi>cos</mi><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mrow><mn>7</mn><mi>cos</mi><mo>(</mo><mn>0</mn><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>5</mn><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>7</mn><mo>(</mo><mn>1</mn><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mn>5</mn><mn>7</mn></mfrac></math>
+                    </div>
+                    <div class="solution-final-answer">
+                        <strong>Final Answer:</strong> <math><mfrac><mn>5</mn><mn>7</mn></mfrac></math>
+                    </div>
+                `
+            },
+            {
+                id: 12,
+                category: "Limits & L'Hopital's Rule",
+                title: "Question 12: Evaluate the Limit",
+                formulaText: "\\lim_{x \\to \\infty} x^4 \\sin \\frac{2}{x^4}",
+                mathHTML: `<math display="block" class="math-expr"><munder><mi>lim</mi><mrow><mi>x</mi><mo>&rarr;</mo><mo>&infin;</mo></mrow></munder><msup><mi>x</mi><mn>4</mn></msup><mi>sin</mi><mfenced><mfrac><mn>2</mn><msup><mi>x</mi><mn>4</mn></msup></mfrac></mfenced></math>`,
+                type: "choice",
+                choices: ["0", "2", "1", "Infinity"],
+                correctAnswers: ["2"],
+                solutionHTML: `
+                    <div class="solution-step">
+                        <strong>Step 1: Analyze the limit form</strong><br>
+                        As <math><mi>x</mi><mo>&rarr;</mo><mo>&infin;</mo></math>, <math><msup><mi>x</mi><mn>4</mn></msup><mo>&rarr;</mo><mo>&infin;</mo></math> and <math><mfrac><mn>2</mn><msup><mi>x</mi><mn>4</mn></msup></mfrac><mo>&rarr;</mo><mn>0</mn></math>.<br>
+                        This creates the indeterminate form <math><mo>&infin;</mo><mo>·</mo><mn>0</mn></math>.
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 2: Rewrite the expression as a fraction</strong><br>
+                        Convert the product into a division to get a <math><mfrac><mn>0</mn><mn>0</mn></mfrac></math> form:<br>
+                        <math display="block"><munder><mi>lim</mi><mrow><mi>x</mi><mo>&rarr;</mo><mo>&infin;</mo></mrow></munder><mfrac><mrow><mi>sin</mi><mo>(</mo><mn>2</mn><mo>/</mo><msup><mi>x</mi><mn>4</mn></msup><mo>)</mo></mrow><mrow><mn>1</mn><mo>/</mo><msup><mi>x</mi><mn>4</mn></msup></mrow></mfrac></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 3: Apply u-substitution for clarity</strong><br>
+                        Let <math><mi>y</mi><mo>=</mo><mfrac><mn>1</mn><msup><mi>x</mi><mn>4</mn></msup></mfrac></math>. As <math><mi>x</mi><mo>&rarr;</mo><mo>&infin;</mo></math>, <math><mi>y</mi><mo>&rarr;</mo><msup><mn>0</mn><mo>+</mo></msup></math>:<br>
+                        <math display="block"><munder><mi>lim</mi><mrow><mi>y</mi><mo>&rarr;</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><mfrac><mrow><mi>sin</mi><mo>(</mo><mn>2</mn><mi>y</mi><mo>)</mo></mrow><mi>y</mi></mfrac></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 4: Apply L'Hopital's Rule</strong><br>
+                        Form is <math><mfrac><mn>0</mn><mn>0</mn></mfrac></math>, differentiate numerator and denominator with respect to y:<br>
+                        <math display="block"><munder><mi>lim</mi><mrow><mi>y</mi><mo>&rarr;</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><mfrac><mrow><mn>2</mn><mi>cos</mi><mo>(</mo><mn>2</mn><mi>y</mi><mo>)</mo></mrow><mn>1</mn></mfrac><mo>=</mo><mn>2</mn><mi>cos</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>2</mn></math>
+                    </div>
+                    <div class="solution-final-answer">
+                        <strong>Final Answer:</strong> <math><mn>2</mn></math>
+                    </div>
+                `
+            },
+            {
+                id: 13,
+                category: "Limits & L'Hopital's Rule",
+                title: "Question 13: Evaluate the Limit",
+                formulaText: "\\lim_{x \\to \\infty} x^{2/x}",
+                mathHTML: `<math display="block" class="math-expr"><munder><mi>lim</mi><mrow><mi>x</mi><mo>&rarr;</mo><mo>&infin;</mo></mrow></munder><msup><mi>x</mi><mrow><mn>2</mn><mo>/</mo><mi>x</mi></mrow></msup></math>`,
+                type: "choice",
+                choices: ["0", "2", "1", "e^2"],
+                correctAnswers: ["1"],
+                solutionHTML: `
+                    <div class="solution-step">
+                        <strong>Step 1: Identify indeterminate power form</strong><br>
+                        As <math><mi>x</mi><mo>&rarr;</mo><mo>&infin;</mo></math>, the base <math><mi>x</mi><mo>&rarr;</mo><mo>&infin;</mo></math> and exponent <math><mfrac><mn>2</mn><mi>x</mi></mfrac><mo>&rarr;</mo><mn>0</mn></math>. This is the indeterminate form <math><msup><mo>&infin;</mo><mn>0</mn></msup></math>.
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 2: Use logarithms to analyze the limit</strong><br>
+                        Let <math><mi>y</mi><mo>=</mo><msup><mi>x</mi><mrow><mn>2</mn><mo>/</mo><mi>x</mi></mrow></msup></math>. Taking natural logs:<br>
+                        <math display="block"><mi>ln</mi><mi>y</mi><mo>=</mo><mi>ln</mi><mo>(</mo><msup><mi>x</mi><mrow><mn>2</mn><mo>/</mo><mi>x</mi></mrow></msup><mo>)</mo><mo>=</mo><mfrac><mn>2</mn><mi>x</mi></mfrac><mi>ln</mi><mi>x</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>ln</mi><mi>x</mi></mrow><mi>x</mi></mfrac></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 3: Evaluate the limit of the logarithm using L'Hopital's Rule</strong><br>
+                        Evaluate as <math><mi>x</mi><mo>&rarr;</mo><mo>&infin;</mo></math>. The form is <math><mfrac><mo>&infin;</mo><mo>&infin;</mo></mfrac></math>:<br>
+                        <math display="block"><munder><mi>lim</mi><mrow><mi>x</mi><mo>&rarr;</mo><mo>&infin;</mo></mrow></munder><mfrac><mrow><mn>2</mn><mi>ln</mi><mi>x</mi></mrow><mi>x</mi></mfrac><mo>=</mo><munder><mi>lim</mi><mrow><mi>x</mi><mo>&rarr;</mo><mo>&infin;</mo></mrow></munder><mfrac><mrow><mn>2</mn><mo>/</mo><mi>x</mi></mrow><mn>1</mn></mfrac><mo>=</mo><mn>0</mn></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 4: Exponentiate to find the original limit</strong><br>
+                        Since <math><munder><mi>lim</mi><mrow><mi>x</mi><mo>&rarr;</mo><mo>&infin;</mo></mrow></munder><mi>ln</mi><mi>y</mi><mo>=</mo><mn>0</mn></math>:<br>
+                        <math display="block"><munder><mi>lim</mi><mrow><mi>x</mi><mo>&rarr;</mo><mo>&infin;</mo></mrow></munder><mi>y</mi><mo>=</mo><msup><mi>e</mi><mn>0</mn></msup><mo>=</mo><mn>1</mn></math>
+                    </div>
+                    <div class="solution-final-answer">
+                        <strong>Final Answer:</strong> <math><mn>1</mn></math>
+                    </div>
+                `
+            },
+            {
+                id: 14,
+                category: "Limits & L'Hopital's Rule",
+                title: "Question 14: Evaluate the Limit",
+                formulaText: "\\lim_{x \\to 4^+} (\\frac{32}{x^2 - 16} - \\frac{x}{x - 4})",
+                mathHTML: `<math display="block" class="math-expr"><munder><mi>lim</mi><mrow><mi>x</mi><mo>&rarr;</mo><msup><mn>4</mn><mo>+</mo></msup></mrow></munder><mfenced><mrow><mfrac><mn>32</mn><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>-</mo><mn>16</mn></mrow></mfrac><mo>-</mo><mfrac><mi>x</mi><mrow><mi>x</mi><mo>-</mo><mn>4</mn></mrow></mfrac></mrow></mfenced></math>`,
+                type: "choice",
+                choices: ["3/2", "-3/2", "0", "-Infinity"],
+                correctAnswers: ["-3/2"],
+                solutionHTML: `
+                    <div class="solution-step">
+                        <strong>Step 1: Analyze the limit form</strong><br>
+                        As <math><mi>x</mi><mo>&rarr;</mo><msup><mn>4</mn><mo>+</mo></msup></math>, let's determine the behavior of both terms:<br>
+                        <math display="block"><munder><mi>lim</mi><mrow><mi>x</mi><mo>&rarr;</mo><msup><mn>4</mn><mo>+</mo></msup></mrow></munder><mfrac><mn>32</mn><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>-</mo><mn>16</mn></mrow></mfrac><mo>=</mo><mo>&infin;</mo><mspace width="2em"/><mtext>and</mtext><mspace width="2em"/><munder><mi>lim</mi><mrow><mi>x</mi><mo>&rarr;</mo><msup><mn>4</mn><mo>+</mo></msup></mrow></munder><mfrac><mi>x</mi><mrow><mi>x</mi><mo>-</mo><mn>4</mn></mrow></mfrac><mo>=</mo><mo>&infin;</mo></math><br>
+                        This is an indeterminate form of the type <math><mo>&infin;</mo><mo>-</mo><mo>&infin;</mo></math>. To evaluate the limit, we must combine the terms into a single rational expression.
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 2: Find a common denominator and combine</strong><br>
+                        Factor the first denominator: <math><msup><mi>x</mi><mn>2</mn></msup><mo>-</mo><mn>16</mn><mo>=</mo><mo>(</mo><mi>x</mi><mo>-</mo><mn>4</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></math>.<br>
+                        Multiply the second term's numerator and denominator by <math><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></math> to establish a common denominator:<br>
+                        <math display="block"><mfrac><mn>32</mn><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>-</mo><mn>16</mn></mrow></mfrac><mo>-</mo><mfrac><mi>x</mi><mrow><mi>x</mi><mo>-</mo><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mn>32</mn><mrow><mo>(</mo><mi>x</mi><mo>-</mo><mn>4</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow></mfrac><mo>-</mo><mfrac><mrow><mi>x</mi><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>-</mo><mn>4</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow></mfrac></math><br>
+                        <math display="block"><mo>=</mo><mfrac><mrow><mn>32</mn><mo>-</mo><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>)</mo></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>-</mo><mn>16</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>32</mn><mo>-</mo><mn>4</mn><mi>x</mi><mo>-</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>-</mo><mn>16</mn></mrow></mfrac></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 3: Analyze the combined limit form</strong><br>
+                        Evaluate the limit of the combined fraction: <math display="block"><munder><mi>lim</mi><mrow><mi>x</mi><mo>&rarr;</mo><msup><mn>4</mn><mo>+</mo></msup></mrow></munder><mfrac><mrow><mn>32</mn><mo>-</mo><mn>4</mn><mi>x</mi><mo>-</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>-</mo><mn>16</mn></mrow></mfrac></math><br>
+                        Substituting <math><mi>x</mi><mo>=</mo><mn>4</mn></math> yields <math><mfrac><mrow><mn>32</mn><mo>-</mo><mn>16</mn><mo>-</mo><mn>16</mn></mrow><mrow><mn>16</mn><mo>-</mo><mn>16</mn></mrow></mfrac><mo>=</mo><mfrac><mn>0</mn><mn>0</mn></mfrac></math>.<br>
+                        Since this is the indeterminate form <math><mfrac><mn>0</mn><mn>0</mn></mfrac></math>, we can solve it using two excellent methods:
+                    </div>
+                    <div class="solution-step" style="border-left: 2px dashed var(--primary); padding-left: 1rem; margin-left: 1rem;">
+                        <strong>Method A: Factoring (Recommended & Elegant)</strong><br>
+                        Factor both the numerator and the denominator:<br>
+                        - Numerator: <math><mn>32</mn><mo>-</mo><mn>4</mn><mi>x</mi><mo>-</mo><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mo>-</mo><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>-</mo><mn>32</mn><mo>)</mo><mo>=</mo><mo>-</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>8</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>-</mo><mn>4</mn><mo>)</mo></math><br>
+                        - Denominator: <math><msup><mi>x</mi><mn>2</mn></msup><mo>-</mo><mn>16</mn><mo>=</mo><mo>(</mo><mi>x</mi><mo>-</mo><mn>4</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></math><br>
+                        Cancel the common factor <math><mo>(</mo><mi>x</mi><mo>-</mo><mn>4</mn><mo>)</mo></math>:<br>
+                        <math display="block"><munder><mi>lim</mi><mrow><mi>x</mi><mo>&rarr;</mo><msup><mn>4</mn><mo>+</mo></msup></mrow></munder><mfrac><mrow><mo>-</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>8</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>-</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>-</mo><mn>4</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow></mfrac><mo>=</mo><munder><mi>lim</mi><mrow><mi>x</mi><mo>&rarr;</mo><msup><mn>4</mn><mo>+</mo></msup></mrow></munder><mfrac><mrow><mo>-</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>8</mn><mo>)</mo></mrow><mrow><mi>x</mi><mo>+</mo><mn>4</mn></mrow></mfrac></math><br>
+                        Substitute <math><mi>x</mi><mo>=</mo><mn>4</mn></math> directly:<br>
+                        <math display="block"><mo>=</mo><mfrac><mrow><mo>-</mo><mo>(</mo><mn>4</mn><mo>+</mo><mn>8</mn><mo>)</mo></mrow><mrow><mn>4</mn><mo>+</mo><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>-</mo><mn>12</mn></mrow><mn>8</mn></mfrac><mo>=</mo><mo>-</mo><mfrac><mn>3</mn><mn>2</mn></mfrac></math>
+                    </div>
+                    <div class="solution-step" style="border-left: 2px dashed var(--warning); padding-left: 1rem; margin-left: 1rem; margin-top: 1rem;">
+                        <strong>Method B: L'Hopital's Rule</strong><br>
+                        Differentiate the numerator and the denominator with respect to <math><mi>x</mi></math>:<br>
+                        - Numerator: <math><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>(</mo><mn>32</mn><mo>-</mo><mn>4</mn><mi>x</mi><mo>-</mo><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo><mo>=</mo><mo>-</mo><mn>4</mn><mo>-</mo><mn>2</mn><mi>x</mi></math><br>
+                        - Denominator: <math><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>-</mo><mn>16</mn><mo>)</mo><mo>=</mo><mn>2</mn><mi>x</mi></math><br>
+                        Evaluate the limit of the derivatives:<br>
+                        <math display="block"><munder><mi>lim</mi><mrow><mi>x</mi><mo>&rarr;</mo><msup><mn>4</mn><mo>+</mo></msup></mrow></munder><mfrac><mrow><mo>-</mo><mn>4</mn><mo>-</mo><mn>2</mn><mi>x</mi></mrow><mrow><mn>2</mn><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>-</mo><mn>4</mn><mo>-</mo><mn>2</mn><mo>(</mo><mn>4</mn><mo>)</mo></mrow><mrow><mn>2</mn><mo>(</mo><mn>4</mn><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>-</mo><mn>12</mn></mrow><mn>8</mn></mfrac><mo>=</mo><mo>-</mo><mfrac><mn>3</mn><mn>2</mn></mfrac></math>
+                    </div>
+                    <div class="solution-final-answer">
+                        <strong>Final Answer:</strong> <math><mo>-</mo><mfrac><mn>3</mn><mn>2</mn></mfrac></math>
+                    </div>
+                `
+            },
+            {
+                id: 15,
+                category: "Improper Integrals",
+                title: "Question 15: Determine Convergence / Divergence",
+                formulaText: "\\int_{1}^{\\infty} \\frac{4}{\\sqrt[5]{x}} dx",
+                mathHTML: `<math display="block" class="math-expr"><msubsup><mo>&int;</mo><mn>1</mn><mo>&infin;</mo></msubsup><mfrac><mn>4</mn><mroot><mi>x</mi><mn>5</mn></mroot></mfrac><mi>d</mi><mi>x</mi></math>`,
+                type: "choice",
+                choices: ["Converges to 5", "Diverges", "Converges to 4", "Converges to 20"],
+                correctAnswers: ["Diverges"],
+                solutionHTML: `
+                    <div class="solution-step">
+                        <strong>Step 1: Rewrite as a limit of integration</strong><br>
+                        An improper integral with an infinite limit is written as:<br>
+                        <math display="block"><munder><mi>lim</mi><mrow><mi>b</mi><mo>&rarr;</mo><mo>&infin;</mo></mrow></munder><msubsup><mo>&int;</mo><mn>1</mn><mi>b</mi></msubsup><mn>4</mn><msup><mi>x</mi><mrow><mo>-</mo><mn>1</mn><mo>/</mo><mn>5</mn></mrow></msup><mi>d</mi><mi>x</mi></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 2: Integrate using power rule</strong><br>
+                        The antiderivative of <math><mn>4</mn><msup><mi>x</mi><mrow><mo>-</mo><mn>1</mn><mo>/</mo><mn>5</mn></mrow></msup></math> is <math><mn>4</mn><mo>·</mo><mfrac><mn>5</mn><mn>4</mn></mfrac><msup><mi>x</mi><mrow><mn>4</mn><mo>/</mo><mn>5</mn></mrow></msup><mo>=</mo><mn>5</mn><msup><mi>x</mi><mrow><mn>4</mn><mo>/</mo><mn>5</mn></mrow></msup></math>:<br>
+                        <math display="block"><munder><mi>lim</mi><mrow><mi>b</mi><mo>&rarr;</mo><mo>&infin;</mo></mrow></munder><msubsup><mfenced open="[" close="]"><mrow><mn>5</mn><msup><mi>x</mi><mrow><mn>4</mn><mo>/</mo><mn>5</mn></mrow></msup></mrow></mfenced><mn>1</mn><mi>b</mi></msubsup><mo>=</mo><munder><mi>lim</mi><mrow><mi>b</mi><mo>&rarr;</mo><mo>&infin;</mo></mrow></munder><mo>(</mo><mn>5</mn><msup><mi>b</mi><mrow><mn>4</mn><mo>/</mo><mn>5</mn></mrow></msup><mo>-</mo><mn>5</mn><mo>)</mo></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 3: Evaluate the limit</strong><br>
+                        As <math><mi>b</mi><mo>&rarr;</mo><mo>&infin;</mo></math>, <math><msup><mi>b</mi><mrow><mn>4</mn><mo>/</mo><mn>5</mn></mrow></msup><mo>&rarr;</mo><mo>&infin;</mo></math>:<br>
+                        <math display="block"><munder><mi>lim</mi><mrow><mi>b</mi><mo>&rarr;</mo><mo>&infin;</mo></mrow></munder><mo>(</mo><mn>5</mn><msup><mi>b</mi><mrow><mn>4</mn><mo>/</mo><mn>5</mn></mrow></msup><mo>-</mo><mn>5</mn><mo>)</mo><mo>=</mo><mo>&infin;</mo></math><br>
+                        Since the limit does not yield a finite value, the integral is divergent.
+                    </div>
+                    <div class="solution-final-answer">
+                        <strong>Final Answer:</strong> Diverges (Divergent)
+                    </div>
+                `
+            },
+            {
+                id: 16,
+                category: "Improper Integrals",
+                title: "Question 16: Determine Convergence / Divergence",
+                formulaText: "\\int_{0}^{1} \\frac{4}{x^3} dx",
+                mathHTML: `<math display="block" class="math-expr"><msubsup><mo>&int;</mo><mn>0</mn><mn>1</mn></msubsup><mfrac><mn>4</mn><msup><mi>x</mi><mn>3</mn></msup></mfrac><mi>d</mi><mi>x</mi></math>`,
+                type: "choice",
+                choices: ["Converges to 2", "Converges to -2", "Diverges", "Converges to 4"],
+                correctAnswers: ["Diverges"],
+                solutionHTML: `
+                    <div class="solution-step">
+                        <strong>Step 1: Identify vertical asymptote (infinite discontinuity)</strong><br>
+                        The integrand <math><mfrac><mn>4</mn><msup><mi>x</mi><mn>3</mn></msup></mfrac></math> is discontinuous at the lower limit <math><mi>x</mi><mo>=</mo><mn>0</mn></math>.<br>
+                        Rewrite as a limit:<br>
+                        <math display="block"><munder><mi>lim</mi><mrow><mi>b</mi><mo>&rarr;</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><msubsup><mo>&int;</mo><mi>b</mi><mn>1</mn></msubsup><mn>4</mn><msup><mi>x</mi><mrow><mo>-</mo><mn>3</mn></mrow></msup><mi>d</mi><mi>x</mi></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 2: Integrate using power rule</strong><br>
+                        The antiderivative of <math><mn>4</mn><msup><mi>x</mi><mrow><mo>-</mo><mn>3</mn></mrow></msup></math> is <math><mn>4</mn><mo>·</mo><mfrac><msup><mi>x</mi><mrow><mo>-</mo><mn>2</mn></mrow></msup><mrow><mo>-</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mo>-</mo><mfrac><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac></math>:<br>
+                        <math display="block"><munder><mi>lim</mi><mrow><mi>b</mi><mo>&rarr;</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><msubsup><mfenced open="[" close="]"><mrow><mo>-</mo><mfrac><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac></mrow></mfenced><mi>b</mi><mn>1</mn></msubsup><mo>=</mo><munder><mi>lim</mi><mrow><mi>b</mi><mo>&rarr;</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><mfenced><mrow><mo>-</mo><mn>2</mn><mo>-</mo><mfenced><mrow><mo>-</mo><mfrac><mn>2</mn><msup><mi>b</mi><mn>2</mn></msup></mfrac></mrow></mfenced></mrow></mfenced><mo>=</mo><munder><mi>lim</mi><mrow><mi>b</mi><mo>&rarr;</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><mfenced><mrow><mo>-</mo><mn>2</mn><mo>+</mo><mfrac><mn>2</mn><msup><mi>b</mi><mn>2</mn></msup></mfrac></mrow></mfenced></math>
+                    </div>
+                    <div class="solution-step">
+                        <strong>Step 3: Evaluate the limit</strong><br>
+                        As <math><mi>b</mi><mo>&rarr;</mo><msup><mn>0</mn><mo>+</mo></msup></math>, <math><mfrac><mn>2</mn><msup><mi>b</mi><mn>2</mn></msup></mfrac><mo>&rarr;</mo><mo>&infin;</mo></math>:<br>
+                        <math display="block"><munder><mi>lim</mi><mrow><mi>b</mi><mo>&rarr;</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><mfenced><mrow><mo>-</mo><mn>2</mn><mo>+</mo><mfrac><mn>2</mn><msup><mi>b</mi><mn>2</mn></msup></mfrac></mrow></mfenced><mo>=</mo><mo>&infin;</mo></math><br>
+                        Since the limit is infinite, the improper integral diverges.
+                    </div>
+                    <div class="solution-final-answer">
+                        <strong>Final Answer:</strong> Diverges (Divergent)
+                    </div>
+                `
+            }
+        ];
+
+        // App State
+        let activeQuestionIndex = 0; // 0-15
+        let studentAnswers = Array(16).fill('');
+        let gradingStatus = Array(16).fill('pending'); // 'pending', 'correct', 'incorrect', 'warning-flag' (for missing +C)
+        let solutionsRevealed = Array(16).fill(false);
+        let viewMode = 'focus'; // 'focus' or 'list'
+        let startTime = Date.now();
+        let timerInterval = null;
+
+        // Formula Guide Prettifier Mapping for Real-time Typography
+        const mathPrettifierMap = [
+            { reg: /\*/g, rep: '·' },
+            { reg: /\^c/gi, rep: ' + C' },
+            { reg: /\^1/g, rep: '¹' },
+            { reg: /\^2/g, rep: '²' },
+            { reg: /\^3/g, rep: '³' },
+            { reg: /\^4/g, rep: '⁴' },
+            { reg: /\^5/g, rep: '⁵' },
+            { reg: /\^6/g, rep: '⁶' },
+            { reg: /\^7/g, rep: '⁷' },
+            { reg: /\^8/g, rep: '⁸' },
+            { reg: /\^9/g, rep: '⁹' },
+            { reg: /sqrt\((.*?)\)/g, rep: '√($1)' },
+            { reg: /arctan/g, rep: 'tan⁻¹' },
+            { reg: /atan/g, rep: 'tan⁻¹' },
+            { reg: /tan\^-1/g, rep: 'tan⁻¹' },
+            { reg: /pi/g, rep: 'π' }
+        ];
+
+        // Initialize App
+        window.onload = function() {
+            startTimer();
+            buildSidebarGrid();
+            renderQuestion();
+            updateDashboard();
+            
+            // Set up hotkeys for keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (viewMode === 'focus' && document.activeElement.tagName !== 'INPUT') {
+                    if (e.key === 'ArrowRight') {
+                        nextQuestion();
+                    } else if (e.key === 'ArrowLeft') {
+                        prevQuestion();
+                    }
+                }
+            });
+        };
+
+        // Timer Logic
+        function startTimer() {
+            startTime = Date.now();
+            timerInterval = setInterval(() => {
+                const elapsedMs = Date.now() - startTime;
+                const totalSec = Math.floor(elapsedMs / 1000);
+                const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
+                const secs = String(totalSec % 60).padStart(2, '0');
+                const timerStr = `${mins}:${secs}`;
+                document.getElementById('timer-display').innerText = timerStr;
+                document.getElementById('summary-time').innerText = timerStr;
+            }, 1000);
+        }
+
+        // Sidebar Navigation Grid
+        function buildSidebarGrid() {
+            const gridContainer = document.getElementById('sidebar-grid');
+            gridContainer.innerHTML = '';
+            
+            for (let i = 0; i < 16; i++) {
+                const btn = document.createElement('button');
+                btn.id = `sidebar-btn-${i}`;
+                btn.className = `grid-btn ${i === activeQuestionIndex && viewMode === 'focus' ? 'active' : ''}`;
+                btn.innerText = i + 1;
+                btn.onclick = () => jumpToQuestion(i);
+                gridContainer.appendChild(btn);
+            }
+        }
+
+        function updateSidebarButtons() {
+            for (let i = 0; i < 16; i++) {
+                const btn = document.getElementById(`sidebar-btn-${i}`);
+                if (!btn) continue;
+                
+                // Clear state classes
+                btn.className = 'grid-btn';
+                
+                // Add status
+                if (gradingStatus[i] === 'correct') {
+                    btn.classList.add('correct');
+                } else if (gradingStatus[i] === 'incorrect') {
+                    btn.classList.add('incorrect');
+                } else if (gradingStatus[i] === 'warning-flag') {
+                    btn.classList.add('warning-flag');
+                } else if (i === activeQuestionIndex && viewMode === 'focus') {
+                    btn.classList.add('active');
+                }
+            }
+        }
+
+        // View Mode Toggle
+        function toggleViewMode() {
+            const focusContainer = document.getElementById('focus-view-container');
+            const listContainer = document.getElementById('list-view-container');
+            const btn = document.getElementById('view-mode-btn');
+            
+            if (viewMode === 'focus') {
+                viewMode = 'list';
+                btn.innerHTML = '<span>List View</span>';
+                btn.classList.add('active');
+                focusContainer.style.display = 'none';
+                listContainer.style.display = 'flex';
+                renderFullListView();
+            } else {
+                viewMode = 'focus';
+                btn.innerHTML = '<span>Single View</span>';
+                btn.classList.remove('active');
+                focusContainer.style.display = 'block';
+                listContainer.style.display = 'none';
+                renderQuestion();
+            }
+            updateSidebarButtons();
+        }
+
+        // Jump / Navigation Controls
+        function jumpToQuestion(index) {
+            if (viewMode === 'list') {
+                toggleViewMode(); // Shift back to focus mode to jump
+            }
+            activeQuestionIndex = index;
+            renderQuestion();
+            updateSidebarButtons();
+        }
+
+        function nextQuestion() {
+            if (activeQuestionIndex < 15) {
+                activeQuestionIndex++;
+                renderQuestion();
+                updateSidebarButtons();
+            }
+        }
+
+        function prevQuestion() {
+            if (activeQuestionIndex > 0) {
+                activeQuestionIndex--;
+                renderQuestion();
+                updateSidebarButtons();
+            }
+        }
+
+        // Core Renderers
+        function renderQuestion() {
+            const container = document.getElementById('focus-view-container');
+            const q = quizData[activeQuestionIndex];
+            const ans = studentAnswers[activeQuestionIndex];
+            const status = gradingStatus[activeQuestionIndex];
+            const solved = solutionsRevealed[activeQuestionIndex];
+            
+            let badgeClass = 'badge-pending';
+            let badgeText = 'unanswered';
+            if (status === 'correct') { badgeClass = 'badge-correct'; badgeText = 'correct'; }
+            else if (status === 'incorrect') { badgeClass = 'badge-incorrect'; badgeText = 'incorrect'; }
+            else if (status === 'warning-flag') { badgeClass = 'badge-pending'; badgeText = 'correct (missing +C)'; }
+
+            // Construct Alert Block
+            let alertBlock = '';
+            if (status === 'correct') {
+                alertBlock = `
+                    <div class="alert alert-success">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                        <div><strong>Correct Antiderivative!</strong> Your answer matches the solution.</div>
+                    </div>
+                `;
+            } else if (status === 'incorrect') {
+                alertBlock = `
+                    <div class="alert alert-error">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+                        <div><strong>Incorrect answer.</strong> Double check your calculations. Use the math helper keyboard or click "Show Solution" if you are stuck.</div>
+                    </div>
+                `;
+            } else if (status === 'warning-flag') {
+                alertBlock = `
+                    <div class="alert alert-warning">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+                        <div><strong>Antiderivative is correct, but you forgot "+ C"!</strong> Indefinite integrals require the constant of integration. Add "+ C" to lock in full credit.</div>
+                    </div>
+                `;
+            }
+
+            // Construct Input Controls (Text vs Choice)
+            let inputControlHTML = '';
+            if (q.type === 'choice') {
+                inputControlHTML = `
+                    <div class="options-container">
+                        ${q.choices.map(choice => `
+                            <div class="option-card ${ans === choice ? 'selected' : ''}" onclick="selectChoice(${q.id - 1}, '${choice}')">
+                                <div class="option-radio"></div>
+                                <span>${prettifyFormula(choice)}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                inputControlHTML = `
+                    <div class="input-group">
+                        <div class="math-keyboard">
+                            <button class="kb-btn" onclick="insertSymbol('^')">^</button>
+                            <button class="kb-btn" onclick="insertSymbol('sqrt(')">&radic;</button>
+                            <button class="kb-btn" onclick="insertSymbol('ln(')">ln</button>
+                            <button class="kb-btn" onclick="insertSymbol('sin(')">sin</button>
+                            <button class="kb-btn" onclick="insertSymbol('cos(')">cos</button>
+                            <button class="kb-btn" onclick="insertSymbol('tan(')">tan</button>
+                            <button class="kb-btn" onclick="insertSymbol('arctan(')">arctan</button>
+                            <button class="kb-btn" onclick="insertSymbol('pi')">&pi;</button>
+                            <button class="kb-btn" onclick="insertSymbol('e')">e</button>
+                            <button class="kb-btn" onclick="insertSymbol('+ C')">+ C</button>
+                        </div>
+                        <input type="text" id="input-${q.id}" class="text-input" 
+                               value="${ans}" placeholder="Type your answer expression..." 
+                               oninput="onTypeInput(${q.id - 1}, this.value)"
+                               onkeydown="if(event.key === 'Enter') checkSingleAnswer(${q.id - 1})">
+                    </div>
+                `;
+            }
+
+            container.innerHTML = `
+                <div class="card visible">
+                    <div class="card-header">
+                        <div class="card-meta">
+                            <span class="card-category">${q.category}</span>
+                            <h2 class="card-title">${q.title}</h2>
+                        </div>
+                        <span class="card-badge ${badgeClass}">${badgeText}</span>
+                    </div>
+
+                    <!-- Math Display -->
+                    <div class="math-block">
+                        ${q.mathHTML}
+                    </div>
+
+                    <!-- Alert / Feedback -->
+                    <div id="alert-container-${q.id}">
+                        ${alertBlock}
+                    </div>
+
+                    <!-- Input Elements -->
+                    <label class="input-label">Your Answer:</label>
+                    ${inputControlHTML}
+
+                    <!-- Real-time typography preview -->
+                    <div id="preview-${q.id}" class="preview-container ${ans && q.type !== 'choice' ? 'active' : ''}">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                        <span>Live Preview:</span>
+                        <span id="preview-text-${q.id}" class="live-preview-box">${prettifyFormula(ans)}</span>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="actions">
+                        <button class="btn btn-primary" onclick="checkSingleAnswer(${q.id - 1})">Check Answer</button>
+                        <button class="btn btn-secondary" onclick="toggleSolution(${q.id - 1})">
+                            <span id="sol-btn-text-${q.id}">${solved ? 'Hide Solution' : 'Show Solution'}</span>
+                        </button>
+                        <div style="flex-grow: 1;"></div>
+                        <button class="btn btn-secondary" onclick="prevQuestion()" ${activeQuestionIndex === 0 ? 'disabled' : ''}>Back</button>
+                        <button class="btn btn-secondary" onclick="nextQuestion()" ${activeQuestionIndex === 15 ? 'disabled' : ''}>Next</button>
+                    </div>
+
+                    <!-- Solution Expandable Card -->
+                    <div id="solution-${q.id}" class="solution-panel ${solved ? 'visible' : ''}">
+                        <div class="solution-header">
+                            <span>Step-by-Step Explanation</span>
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                        </div>
+                        <div class="solution-body">
+                            ${q.solutionHTML}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderFullListView() {
+            const container = document.getElementById('list-view-container');
+            container.innerHTML = '';
+            
+            quizData.forEach((q, idx) => {
+                const ans = studentAnswers[idx];
+                const status = gradingStatus[idx];
+                const solved = solutionsRevealed[idx];
+                
+                let badgeClass = 'badge-pending';
+                let badgeText = 'unanswered';
+                if (status === 'correct') { badgeClass = 'badge-correct'; badgeText = 'correct'; }
+                else if (status === 'incorrect') { badgeClass = 'badge-incorrect'; badgeText = 'incorrect'; }
+                else if (status === 'warning-flag') { badgeClass = 'badge-pending'; badgeText = 'correct (missing +C)'; }
+
+                // Alert block
+                let alertBlock = '';
+                if (status === 'correct') {
+                    alertBlock = `<div class="alert alert-success"><strong>Correct!</strong> Your answer matches the solution.</div>`;
+                } else if (status === 'incorrect') {
+                    alertBlock = `<div class="alert alert-error"><strong>Incorrect answer.</strong> Double check your work.</div>`;
+                } else if (status === 'warning-flag') {
+                    alertBlock = `<div class="alert alert-warning"><strong>Antiderivative is correct, but you forgot "+ C"!</strong> Add "+ C" for full credit.</div>`;
+                }
+
+                // Input layout
+                let inputControlHTML = '';
+                if (q.type === 'choice') {
+                    inputControlHTML = `
+                        <div class="options-container">
+                            ${q.choices.map(choice => `
+                                <div class="option-card ${ans === choice ? 'selected' : ''}" onclick="selectChoice(${idx}, '${choice}', true)">
+                                    <div class="option-radio"></div>
+                                    <span>${prettifyFormula(choice)}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } else {
+                    inputControlHTML = `
+                        <div class="input-group">
+                            <input type="text" id="list-input-${q.id}" class="text-input" 
+                                   value="${ans}" placeholder="Type your answer expression..." 
+                                   oninput="onTypeInput(${idx}, this.value, true)">
+                        </div>
+                    `;
+                }
+
+                const itemCard = document.createElement('div');
+                itemCard.className = 'card visible';
+                itemCard.innerHTML = `
+                    <div class="card-header">
+                        <div class="card-meta">
+                            <span class="card-category">${q.category}</span>
+                            <h2 class="card-title">${q.title}</h2>
+                        </div>
+                        <span class="card-badge ${badgeClass}">${badgeText}</span>
+                    </div>
+
+                    <div class="math-block">
+                        ${q.mathHTML}
+                    </div>
+
+                    <div id="list-alert-container-${q.id}">
+                        ${alertBlock}
+                    </div>
+
+                    <label class="input-label">Your Answer:</label>
+                    ${inputControlHTML}
+
+                    <div id="list-preview-${q.id}" class="preview-container ${ans && q.type !== 'choice' ? 'active' : ''}">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                        <span>Live Preview:</span>
+                        <span id="list-preview-text-${q.id}" class="live-preview-box">${prettifyFormula(ans)}</span>
+                    </div>
+
+                    <div class="actions">
+                        <button class="btn btn-primary" onclick="checkSingleAnswer(${idx}, true)">Check Answer</button>
+                        <button class="btn btn-secondary" onclick="toggleSolution(${idx}, true)">
+                            <span id="list-sol-btn-text-${q.id}">${solved ? 'Hide Solution' : 'Show Solution'}</span>
+                        </button>
+                    </div>
+
+                    <div id="list-solution-${q.id}" class="solution-panel ${solved ? 'visible' : ''}">
+                        <div class="solution-header">
+                            <span>Step-by-Step Explanation</span>
+                        </div>
+                        <div class="solution-body">
+                            ${q.solutionHTML}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(itemCard);
+            });
+        }
+
+        // Live Formatting Mechanics
+        function prettifyFormula(expr) {
+            if (!expr) return '';
+            let val = expr;
+            
+            // 1. Double-brackets and grouping cleanups
+            val = val.replace(/\s*([+\-])\s*/g, ' $1 ');
+            
+            // 2. Replace arctan, arcsin, arccos
+            val = val.replace(/arctan/g, 'tan<sup>-1</sup>');
+            val = val.replace(/arcsin/g, 'sin<sup>-1</sup>');
+            val = val.replace(/arccos/g, 'cos<sup>-1</sup>');
+            
+            // 3. Exponents of parenthesis: e^(5*x) -> e<sup>5*x</sup>
+            val = val.replace(/\^\(([^)]+)\)/g, '<sup>$1</sup>');
+            // Exponents of single terms: x^2 -> x<sup>2</sup>
+            val = val.replace(/\^([a-zA-Z0-9\-+]+)/g, '<sup>$1</sup>');
+            
+            // 4. Fractions containing square roots: e.g. 1/sqrt(3) or sqrt(3)/3
+            val = val.replace(/(\d+|sqrt\([^)]+\))\/(\d+|sqrt\([^)]+\))/g, '<span class="inline-fraction"><span class="num">$1</span><span class="den">$2</span></span>');
+            
+            // 5. Parenthesis fraction: (e^9*(sin(9) - cos(9)) + 1)/2
+            val = val.replace(/\(([^)]+)\)\/(\d+|[a-zA-Z]+)/g, '<span class="inline-fraction"><span class="num">$1</span><span class="den">$2</span></span>');
+            
+            // 6. Variable divided by parenthesis: x/(16*sqrt(...)
+            val = val.replace(/([a-zA-Z0-9*·]+)\/\(([^)]+)\)/g, '<span class="inline-fraction"><span class="num">$1</span><span class="den">$2</span></span>');
+            
+            // 7. Simple numeric/variable fractions: 1/5, pi/6, x/3, 9/x
+            val = val.replace(/([a-zA-Z0-9*·]+)\/([a-zA-Z0-9^<>sup/]+)/g, '<span class="inline-fraction"><span class="num">$1</span><span class="den">$2</span></span>');
+            
+            // 8. Sqrt: sqrt(abc) -> &radic;<span style="border-top:1px solid...">abc</span>
+            val = val.replace(/sqrt\(([^)]+)\)/g, '&radic;<span style="border-top: 1px solid currentColor; margin-left: 1px; padding-top: 1px; font-style: italic;">$1</span>');
+            
+            // 9. Symbols and constants
+            val = val.replace(/\bpi\b/g, '&pi;');
+            val = val.replace(/\btheta\b/g, '&theta;');
+            val = val.replace(/\binfinity\b/gi, '&infin;');
+            val = val.replace(/\binf\b/gi, '&infin;');
+            
+            // 10. Multiplication dot
+            val = val.replace(/\*/g, '·');
+            
+            // 11. Clean up "+ C" spacing
+            val = val.replace(/\+\s*C\b/gi, ' + C');
+            
+            return val;
+        }
+
+        function onTypeInput(index, val, isList = false) {
+            studentAnswers[index] = val;
+            
+            // Update preview bubble
+            const prefix = isList ? 'list-' : '';
+            const previewText = document.getElementById(`${prefix}preview-text-${index + 1}`);
+            const previewContainer = document.getElementById(`${prefix}preview-${index + 1}`);
+            
+            if (previewText && previewContainer) {
+                if (val.trim()) {
+                    previewText.innerHTML = prettifyFormula(val);
+                    previewContainer.classList.add('active');
+                } else {
+                    previewContainer.classList.remove('active');
+                }
+            }
+        }
+
+        function selectChoice(index, choice, isList = false) {
+            studentAnswers[index] = choice;
+            if (isList) {
+                renderFullListView();
+            } else {
+                renderQuestion();
+            }
+            updateDashboard();
+        }
+
+        function insertSymbol(symbol) {
+            const inputField = document.getElementById(`input-${activeQuestionIndex + 1}`);
+            if (!inputField) return;
+
+            const start = inputField.selectionStart;
+            const end = inputField.selectionEnd;
+            const text = inputField.value;
+            
+            const before = text.substring(0, start);
+            const after = text.substring(end, text.length);
+            
+            inputField.value = before + symbol + after;
+            inputField.focus();
+            
+            // Re-trigger preview and logic
+            const newCursorPos = start + symbol.length;
+            inputField.setSelectionRange(newCursorPos, newCursorPos);
+            onTypeInput(activeQuestionIndex, inputField.value);
+        }
+
+        // Toggle Solutions
+        function toggleSolution(index, isList = false) {
+            solutionsRevealed[index] = !solutionsRevealed[index];
+            const qId = index + 1;
+            const prefix = isList ? 'list-' : '';
+            
+            const panel = document.getElementById(`${prefix}solution-${qId}`);
+            const btnText = document.getElementById(`${prefix}sol-btn-text-${qId}`);
+            
+            if (panel && btnText) {
+                if (solutionsRevealed[index]) {
+                    panel.classList.add('visible');
+                    btnText.innerText = 'Hide Solution';
+                } else {
+                    panel.classList.remove('visible');
+                    btnText.innerText = 'Show Solution';
+                }
+            }
+        }
+
+        // Robust Grading Engine - String matching + Numerical evaluation (antiderivative constant check)
+        function checkSingleAnswer(index, isList = false) {
+            const q = quizData[index];
+            const studentAns = studentAnswers[index];
+            const prefix = isList ? 'list-' : '';
+            
+            if (!studentAns || !studentAns.trim()) {
+                alert("Please enter or select an answer first.");
+                return;
+            }
+
+            let isCorrect = false;
+            let missingConstant = false;
+
+            if (q.type === 'choice') {
+                // Choice matching
+                isCorrect = (studentAns.toLowerCase().trim() === q.correctAnswers[0].toLowerCase().trim());
+            } else {
+                // Formula checking
+                const normalizedStudent = normalizeExprString(studentAns);
+                
+                // 1. Strict String check
+                const matchString = q.correctAnswers.some(ans => {
+                    const normAns = normalizeExprString(ans);
+                    return normalizedStudent === normAns;
+                });
+
+                if (matchString) {
+                    isCorrect = true;
+                } else {
+                    // 2. Numerical Evaluation check (Antiderivative verification)
+                    // Evaluate differences at safe test points
+                    const x1 = 0.5;
+                    const x2 = 1.5;
+                    
+                    const correctVal1 = evalMathExpression(q.correctAnswers[0], x1);
+                    const correctVal2 = evalMathExpression(q.correctAnswers[0], x2);
+                    
+                    const studentVal1 = evalMathExpression(studentAns, x1);
+                    const studentVal2 = evalMathExpression(studentAns, x2);
+                    
+                    if (!isNaN(correctVal1) && !isNaN(studentVal1) && !isNaN(studentVal2)) {
+                        // Check if definite integral / limit (numeric answer) or indefinite integral (function)
+                        const isDefiniteOrLimit = isNaN(correctVal2) || q.correctAnswers[0].indexOf('+c') === -1;
+                        
+                        if (isDefiniteOrLimit) {
+                            // def integrals and limits: values must match directly
+                            if (Math.abs(studentVal1 - correctVal1) < 1e-4) {
+                                isCorrect = true;
+                            }
+                        } else {
+                            // Indef integrals: difference must be constant (F_student - F_correct = constant)
+                            const diff1 = studentVal1 - correctVal1;
+                            const diff2 = studentVal2 - correctVal2;
+                            
+                            if (Math.abs(diff1 - diff2) < 1e-4) {
+                                isCorrect = true;
+                                
+                                // Check if student remembered "+ C"
+                                const hasC = /[+\-]\s*c\b/i.test(studentAns) || studentAns.trim().endsWith('+C') || studentAns.trim().endsWith('+c');
+                                if (!hasC) {
+                                    missingConstant = true;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Update status
+            if (isCorrect) {
+                if (missingConstant) {
+                    gradingStatus[index] = 'warning-flag';
+                } else {
+                    gradingStatus[index] = 'correct';
+                }
+            } else {
+                gradingStatus[index] = 'incorrect';
+            }
+
+            // Refresh DOM components
+            if (isList) {
+                renderFullListView();
+            } else {
+                renderQuestion();
+            }
+            updateSidebarButtons();
+            updateDashboard();
+        }
+
+        // Helper String Normalizer
+        function normalizeExprString(str) {
+            if (!str) return '';
+            let s = str.toLowerCase().replace(/\s+/g, '');
+            s = s.replace(/−/g, '-');
+            s = s.replace(/\*/g, ''); // strip multiplication symbols to equate e.g. 5*x and 5x
+            s = s.replace(/arctan/g, 'tan^-1');
+            s = s.replace(/atan/g, 'tan^-1');
+            s = s.replace(/tan\^-1/g, 'tan^-1');
+            return s;
+        }
+
+        // Math Expression Translation & Evaluation Engine
+        function evalMathExpression(expr, xVal) {
+            let s = expr.toLowerCase();
+            
+            // Remove +C or + c (case insensitive, with or without spaces, at the end of the expression)
+            s = s.replace(/\+\s*c\s*$/i, '').trim();
+            
+            // Normalize operations
+            s = s.replace(/−/g, '-');
+            s = s.replace(/arctan/g, 'Math.atan');
+            s = s.replace(/tan\^-1/g, 'Math.atan');
+            s = s.replace(/atan/g, 'Math.atan');
+            s = s.replace(/sin/g, 'Math.sin');
+            s = s.replace(/cos/g, 'Math.cos');
+            s = s.replace(/tan/g, 'Math.tan');
+            s = s.replace(/ln/g, 'Math.log');
+            s = s.replace(/log/g, 'Math.log');
+            s = s.replace(/sqrt/g, 'Math.sqrt');
+            s = s.replace(/\bpi\b/g, 'Math.PI');
+            
+            // Translate exponential notations
+            s = s.replace(/e\^x/g, 'Math.exp(x)');
+            s = s.replace(/e\^\(([^)]+)\)/g, 'Math.exp($1)');
+            s = s.replace(/\be\b/g, 'Math.E');
+            
+            // Resolve absolute value brackets: |u| -> (Math.abs(u))
+            // By wrapping Math.abs in parentheses, we ensure ln|u| converts to ln(Math.abs(u))
+            // which then correctly converts to Math.log(Math.abs(u)).
+            let safety = 0;
+            while (s.includes('|') && safety < 10) {
+                s = s.replace(/\|([^|]+)\|/g, '(Math.abs($1))');
+                safety++;
+            }
+            
+            // Exponentiation operator ^ to **
+            s = s.replace(/\^/g, '**');
+            
+            // Handle implicit multiplications
+            s = s.replace(/(\d+)(?=[a-z(|Math|Math.E|Math.PI])/g, '$1*');
+            s = s.replace(/\bx\b(?=[a-z(])/g, 'x*');
+            s = s.replace(/Math\.E(?=[a-z(])/g, 'Math.E*');
+            s = s.replace(/Math\.PI(?=[a-z(])/g, 'Math.PI*');
+            s = s.replace(/\)(?=[a-z0-9(])/g, ')*');
+
+            try {
+                const evaluator = new Function('x', `return ${s};`);
+                return evaluator(xVal);
+            } catch(e) {
+                return NaN;
+            }
+        }
+
+        // Dashboard Metrics & Scoring
+        function updateDashboard() {
+            let answeredCount = 0;
+            let correctCount = 0;
+            
+            gradingStatus.forEach(status => {
+                if (status !== 'pending') answeredCount++;
+                if (status === 'correct') correctCount++;
+                if (status === 'warning-flag') correctCount += 0.5; // Partial credit for forgetting +C
+            });
+            
+            const totalScore = Math.round((correctCount / 16) * 100);
+            
+            document.getElementById('progress-display').innerText = `${answeredCount}/16`;
+            document.getElementById('score-display').innerText = `${totalScore}%`;
+            
+            document.getElementById('summary-score').innerText = `${totalScore}%`;
+            document.getElementById('summary-completed').innerText = `${answeredCount}/16`;
+        }
+
+        // Reset Quiz State
+        function resetQuiz() {
+            if (confirm("Are you sure you want to reset all your progress and restart the quiz?")) {
+                studentAnswers = Array(16).fill('');
+                gradingStatus = Array(16).fill('pending');
+                solutionsRevealed = Array(16).fill(false);
+                activeQuestionIndex = 0;
+                
+                clearInterval(timerInterval);
+                startTimer();
+                
+                if (viewMode === 'list') {
+                    renderFullListView();
+                } else {
+                    renderQuestion();
+                }
+                
+                buildSidebarGrid();
+                updateDashboard();
+            }
+        }
+    </script>
+</body>
+</html>
